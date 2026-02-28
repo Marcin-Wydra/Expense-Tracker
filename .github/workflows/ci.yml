@@ -1,0 +1,63 @@
+name: Lint
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main]
+
+
+env:
+  PYTHON_VERSION: '3.13'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    name: Code Quality & Linting
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install bandit ruff mypy safety
+
+
+
+      - name: Run Ruff
+        run: ruff check src
+
+      - name: Run mypy
+        run: mypy src
+
+      - name: Run Bandit
+        run: bandit -r src
+
+      - name: Check dependencies security
+        run: safety scan
+        continue-on-error: true
+
+  test:
+    runs-on: ubuntu-latest
+    name: Unit Test
+    needs: lint
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: |
+          python manage.py test
