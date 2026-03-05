@@ -39,7 +39,11 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 ]
-EXTERNAL_APPS = ["transactions"]
+EXTERNAL_APPS = [
+    "transactions",
+    "accounts",
+    "categories",
+]
 INSTALLED_APPS += EXTERNAL_APPS
 
 MIDDLEWARE = [
