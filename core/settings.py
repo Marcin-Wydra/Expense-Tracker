@@ -44,6 +44,9 @@ EXTERNAL_APPS = [
     "accounts",
     "categories",
     "budgetcategories",
+    "budget",
+    "goal",
+    "goalcontributions",
 ]
 INSTALLED_APPS += EXTERNAL_APPS
 
