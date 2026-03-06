@@ -6,7 +6,7 @@ from categories.models import Category
 class BudgetCategory(models.Model):
     limit_amount = models.FloatField()
     budget = models.ForeignKey(
-        "budgets.Budgets",
+        "budgets.Budget",
         on_delete=models.CASCADE,
         related_name="budget_categories",
     )
