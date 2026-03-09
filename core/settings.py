@@ -50,6 +50,7 @@ EXTERNAL_APPS = [
     "goals",
     "goalcontributions",
     "dashboard",
+    "users",
 ]
 INSTALLED_APPS += EXTERNAL_APPS
 
