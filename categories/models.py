@@ -21,6 +21,9 @@ class Category(models.Model):
         blank=True,
     )
 
+    def __str__(self):
+        return self.name
+
 
 class DefaultCategory(models.Model):
     class CategoryType(models.TextChoices):
@@ -32,3 +35,6 @@ class DefaultCategory(models.Model):
         max_length=7,
         choices=CategoryType.choices,
     )
+
+    def __str__(self):
+        return self.name
