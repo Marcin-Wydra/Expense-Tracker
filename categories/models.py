@@ -17,4 +17,18 @@ class Category(models.Model):
         User,
         on_delete=models.CASCADE,
         related_name="user_category",
+        null=True,
+        blank=True,
+    )
+
+
+class DefaultCategory(models.Model):
+    class CategoryType(models.TextChoices):
+        INCOME = "INCOME"
+        EXPENSE = "EXPENSE"
+
+    name = models.CharField(max_length=100)
+    type = models.CharField(
+        max_length=7,
+        choices=CategoryType.choices,
     )
