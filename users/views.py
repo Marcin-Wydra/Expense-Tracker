@@ -28,12 +28,15 @@ def register_view(request):
     if request.method == "POST":
         form = UserCreationForm(request.POST)
         if form.is_valid():
-            user = form.save()
+            user = form.save(commit=False)
             user.first_name = form.cleaned_data.get("first_name")
             user.email = form.cleaned_data.get("email")
 
             user.save()
-            return redirect("login")
+            login(request, user)
+            return redirect("index")
+        else:
+            print(form.errors)
     else:
         form = UserCreationForm()
     return render(request, "register.html", {"form": form})

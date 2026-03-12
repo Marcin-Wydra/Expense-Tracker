@@ -37,6 +37,9 @@
                         <div class="text-center">
                             <h1 class="h4 text-gray-900 mb-4">Create an Account!</h1>
                         </div>
+                        <div class="text-center">
+                            <h5 class="warning">{{ form.errors }}</h5>
+                        </div>
                         <form method="post" class="user">
                             {% csrf_token %}
                             <div class="form-group row">
