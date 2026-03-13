@@ -3,4 +3,5 @@ from . import views
 
 urlpatterns = [
     path("", views.category, name="category"),
+    path("<int:pk>/delete/", views.delete_category, name="delete_category"),
 ]

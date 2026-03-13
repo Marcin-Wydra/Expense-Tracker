@@ -17,3 +17,11 @@ def category(request):
         return render(
             request, "categories.html", {"categories": categories, "defaults": defaults}
         )
+
+
+def delete_category(request, pk):
+    category = Category.objects.get(id=pk)
+
+    if request.method == "POST":
+        category.delete()
+    return redirect("category")
