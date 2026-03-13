@@ -25,3 +25,14 @@ def delete_category(request, pk):
     if request.method == "POST":
         category.delete()
     return redirect("category")
+
+
+def update_category(request, pk):
+    category = Category.objects.get(id=pk)
+
+    if request.method == "POST":
+        category.name = request.POST.get("name")
+        category.type = request.POST.get("type")
+        category.save()
+        return redirect("category")
+    return render(request, "category_update.html", {"category": category})
