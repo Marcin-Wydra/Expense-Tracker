@@ -5,8 +5,8 @@ from django.db import models
 # Create your models here.
 class Category(models.Model):
     class CategoryType(models.TextChoices):
-        INCOME = "INCOME"
-        EXPENSE = "EXPENSE"
+        INCOME = "INCOME", "Income"
+        EXPENSE = "EXPENSE", "Expense"
 
     name = models.CharField(max_length=100)
     type = models.CharField(
@@ -27,8 +27,8 @@ class Category(models.Model):
 
 class DefaultCategory(models.Model):
     class CategoryType(models.TextChoices):
-        INCOME = "INCOME"
-        EXPENSE = "EXPENSE"
+        INCOME = "INCOME", "Income"
+        EXPENSE = "EXPENSE", "Expense"
 
     name = models.CharField(max_length=100)
     type = models.CharField(
