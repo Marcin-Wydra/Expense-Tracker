@@ -1,5 +1,5 @@
 from django.shortcuts import redirect, render
-from categories.models import Category, DefaultCategory
+from categories.models import Category
 
 
 # Create your views here.
@@ -13,10 +13,7 @@ def category(request):
         return redirect("category")
     else:
         categories = Category.objects.filter(user=request.user)
-        defaults = DefaultCategory.objects.all()
-        return render(
-            request, "categories.html", {"categories": categories, "defaults": defaults}
-        )
+        return render(request, "categories.html", {"categories": categories})
 
 
 def delete_category(request, pk):
