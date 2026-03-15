@@ -1,8 +1,9 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from categories.models import Category
 
 
-# Create your views here.
+@login_required
 def category(request):
     if request.method == "POST":
         name = request.POST.get("name")
@@ -16,6 +17,7 @@ def category(request):
         return render(request, "categories.html", {"categories": categories})
 
 
+@login_required()
 def delete_category(request, pk):
     category = Category.objects.get(id=pk)
 
@@ -24,6 +26,7 @@ def delete_category(request, pk):
     return redirect("category")
 
 
+@login_required()
 def update_category(request, pk):
     category = Category.objects.get(id=pk)
 
