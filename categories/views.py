@@ -1,20 +1,29 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
+
+from categories.forms import CategoryForm
 from categories.models import Category
 
 
 @login_required
 def category(request):
     if request.method == "POST":
-        name = request.POST.get("name")
-        type = request.POST.get("type")
-        user = request.user
-        category = Category(name=name, type=type, user=user)
-        category.save()
-        return redirect("category")
+        form = CategoryForm(request.POST)
+
+        if form.is_valid():
+            Category.objects.create(
+                name=form.cleaned_data["name"],
+                type=form.cleaned_data["type"],
+                user=request.user,
+            )
+
+            return redirect("category")
+
     else:
-        categories = Category.objects.filter(user=request.user)
-        return render(request, "categories.html", {"categories": categories})
+        form = CategoryForm()
+
+    categories = Category.objects.filter(user=request.user)
+    return render(request, "categories.html", {"categories": categories, "form": form})
 
 
 @login_required()

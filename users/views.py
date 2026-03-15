@@ -6,7 +6,6 @@ from django.contrib.auth import authenticate, login, logout
 from users.forms import RegisterForm, LoginForm
 
 
-# Create your views here.
 def login_view(request):
     if request.method == "POST":
         form = LoginForm(request.POST)
