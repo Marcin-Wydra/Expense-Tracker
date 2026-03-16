@@ -40,8 +40,16 @@ def update_category(request, pk):
     category = Category.objects.get(id=pk)
 
     if request.method == "POST":
-        category.name = request.POST.get("name")
-        category.type = request.POST.get("type")
-        category.save()
-        return redirect("category")
-    return render(request, "category_update.html", {"category": category})
+        form = CategoryForm(request.POST, instance=category)
+
+        if form.is_valid():
+            category.name = form.cleaned_data["name"]
+            category.type = form.cleaned_data["type"]
+            category.save()
+
+            return redirect("category")
+
+    else:
+        form = CategoryForm(instance=category)
+
+    return render(request, "category_update.html", {"form": form})
