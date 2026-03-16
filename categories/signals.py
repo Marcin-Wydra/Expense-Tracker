@@ -17,6 +17,4 @@ categories = [
 def create_user_categories(sender, instance, created, **kwargs):
     if created:
         for category in categories:
-            Category.objects.create(
-                category=category[0], type=category[1], user=instance
-            )
+            Category.objects.create(name=category[0], type=category[1], user=instance)
