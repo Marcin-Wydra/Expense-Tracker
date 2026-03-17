@@ -6,8 +6,8 @@ from accounts.models import Account
 
 
 class TransactionType(models.TextChoices):
-    INCOME = "Income"
-    EXPENSE = "Expense"
+    INCOME = "INCOME", "Income"
+    EXPENSE = "EXPENSE", "Expense"
 
 
 class Transaction(models.Model):
