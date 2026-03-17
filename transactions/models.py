@@ -1,14 +1,16 @@
 from django.contrib.auth.models import User
 from django.db import models
 
+from categories.models import Category
+from accounts.models import Account
 
-# Create your models here.
+
 class TransactionType(models.TextChoices):
     INCOME = "Income"
     EXPENSE = "Expense"
 
 
-class Transation(models.Model):
+class Transaction(models.Model):
     type = models.CharField(
         max_length=7,
         choices=TransactionType.choices,
@@ -35,13 +37,13 @@ class Transation(models.Model):
     )
 
     category = models.ForeignKey(
-        "categories.Category",
+        Category,
         on_delete=models.CASCADE,
         null=True,
     )
 
     account = models.ForeignKey(
-        "accounts.Account",
+        Account,
         on_delete=models.CASCADE,
         related_name="transactions",
     )
