@@ -29,3 +29,20 @@ def add_account(request):
         form = AccountForm()
 
     return render(request, "add_account.html", {"form": form})
+
+
+@login_required
+def edit_account(request, pk):
+    account = Account.objects.get(id=pk)
+
+    if request.method == "POST":
+        form = AccountForm(request.POST, instance=account)
+        if form.is_valid():
+            form.save()
+
+            return redirect("account")
+
+        else:
+            form = AccountForm(instance=account)
+
+        return render(request, "add_account.html", {"form": form})
