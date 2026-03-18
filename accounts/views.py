@@ -46,3 +46,13 @@ def edit_account(request, pk):
             form = AccountForm(instance=account)
 
         return render(request, "add_account.html", {"form": form})
+
+
+@login_required
+def delete_account(request, pk):
+    account = Account.objects.get(id=pk, user=request.user)
+
+    if request.method == "POST":
+        account.delete()
+
+    return redirect("account")
