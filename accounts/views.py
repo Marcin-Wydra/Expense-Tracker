@@ -9,7 +9,7 @@ from .models import Account
 def account(request):
     accounts = Account.objects.filter(user=request.user)
 
-    return render(request, "account.html", {"accounts": accounts})
+    return render(request, "accounts.html", {"accounts": accounts})
 
 
 @login_required
