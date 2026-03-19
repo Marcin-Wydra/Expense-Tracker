@@ -5,17 +5,7 @@ from categories.models import Category
 from accounts.models import Account
 
 
-class TransactionType(models.TextChoices):
-    INCOME = "INCOME", "Income"
-    EXPENSE = "EXPENSE", "Expense"
-
-
 class Transaction(models.Model):
-    type = models.CharField(
-        max_length=7,
-        choices=TransactionType.choices,
-    )
-
     amount = models.DecimalField(
         max_digits=10,
         decimal_places=2,
@@ -25,7 +15,7 @@ class Transaction(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
 
-    description = models.TextField(
+    description = models.CharField(
         max_length=250,
         blank=True,
     )
@@ -39,7 +29,6 @@ class Transaction(models.Model):
     category = models.ForeignKey(
         Category,
         on_delete=models.CASCADE,
-        null=True,
     )
 
     account = models.ForeignKey(
