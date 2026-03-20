@@ -1,131 +1,37 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
+{% block title %}Add Account{% endblock %}
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% block content %}
 
-    <title>Add Account</title>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 text-gray-800">Add Account</h1>
 
-    <link rel="stylesheet" href="{% static 'css/sb-admin-2.css' %}">
-    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
-</head>
-
-<body id="page-top">
-
-<div id="wrapper">
-
-    <!-- SIDEBAR -->
-    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion">
-
-        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{% url 'index' %}">
-            <div class="sidebar-brand-icon">
-                <i class="fas fa-wallet"></i>
-            </div>
-            <div class="sidebar-brand-text mx-3">Expense Tracker</div>
-        </a>
-
-        <hr class="sidebar-divider my-0">
-
-        <li class="nav-item">
-            <a class="nav-link" href="{% url 'index' %}">
-                <i class="fas fa-chart-line"></i>
-                <span>Dashboard</span>
-            </a>
-        </li>
-
-        <hr class="sidebar-divider">
-
-        <li class="nav-item active">
-            <a class="nav-link" href="{% url 'account' %}">
-                <i class="fas fa-wallet"></i>
-                <span>Accounts</span>
-            </a>
-        </li>
-
-        <li class="nav-item">
-            <a class="nav-link" href="{% url 'category' %}">
-                <i class="fas fa-tags"></i>
-                <span>Categories</span>
-            </a>
-        </li>
-
-    </ul>
-
-    <!-- CONTENT -->
-    <div id="content-wrapper" class="d-flex flex-column">
-
-        <div id="content">
-
-            <!-- TOPBAR -->
-            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 shadow">
-                <ul class="navbar-nav ml-auto">
-                    <li class="nav-item">
-                        <span class="mr-2 text-gray-600 small">
-                            {{ request.user.username }}
-                        </span>
-                    </li>
-                </ul>
-            </nav>
-
-            <!-- MAIN -->
-            <div class="container-fluid">
-
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h1 class="h3 text-gray-800">Add Account</h1>
-
-                    <a href="{% url 'account' %}" class="btn btn-secondary">
-                        Back
-                    </a>
-                </div>
-
-                <!-- FORM CARD -->
-                <div class="card shadow mb-4">
-                    <div class="card-header py-3">
-                        <h6 class="m-0 font-weight-bold text-primary">Create New Account</h6>
-                    </div>
-
-                    <div class="card-body">
-
-                        <form method="POST">
-                            {% csrf_token %}
-
-                            <div class="form-group">
-                                <label>Account name</label>
-                                {{ form.name }}
-                            </div>
-
-                            <button type="submit" class="btn btn-primary">
-                                Create Account
-                            </button>
-                        </form>
-
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- FOOTER -->
-        <footer class="sticky-footer bg-white">
-            <div class="container my-auto">
-                <div class="text-center my-auto">
-                    <span>Expense Tracker</span>
-                </div>
-            </div>
-        </footer>
-
-    </div>
-
+    <a href="{% url 'account' %}" class="btn btn-secondary">
+        Back
+    </a>
 </div>
 
-<!-- SCRIPTS -->
-<script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
-<script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
-<script src="{% static 'vendor/jquery-easing/jquery.easing.min.js' %}"></script>
-<script src="{% static 'js/sb-admin-2.min.js' %}"></script>
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Create New Account</h6>
+    </div>
 
-</body>
-</html>
+    <div class="card-body">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Account name</label>
+                {{ form.name }}
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Create Account
+            </button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

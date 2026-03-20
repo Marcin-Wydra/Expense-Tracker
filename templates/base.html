@@ -1,28 +1,18 @@
 {% load static %}
-
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
 
-```
-<meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-<title>Expense Tracker</title>
+    <title>{% block title %}Expense Tracker{% endblock %}</title>
 
-<!-- fonts -->
-<link href="{% static 'vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet">
-
-<link
-    href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900"
-    rel="stylesheet">
-
-<!-- styles -->
-<link href="{% static 'css/sb-admin-2.min.css' %}" rel="stylesheet">
-```
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/sb-admin-2.css' %}">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
 
 </head>
 
@@ -30,161 +20,133 @@
 
 <div id="wrapper">
 
-```
-<!-- Sidebar -->
-<ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+    <!-- SIDEBAR -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion">
 
-    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{% url 'index' %}">
-        <div class="sidebar-brand-icon">
-            <i class="fas fa-wallet"></i>
-        </div>
-        <div class="sidebar-brand-text mx-3">Expense Tracker</div>
-    </a>
-
-    <hr class="sidebar-divider my-0">
-
-    <li class="nav-item">
-        <a class="nav-link" href="{% url 'index' %}">
-            <i class="fas fa-chart-line"></i>
-            <span>Dashboard</span>
-        </a>
-    </li>
-
-    <hr class="sidebar-divider">
-
-    <li class="nav-item">
-        <a class="nav-link" href="#">
-            <i class="fas fa-wallet"></i>
-            <span>Accounts</span>
-        </a>
-    </li>
-
-    <li class="nav-item">
-        <a class="nav-link" href="{% url 'category' %}">
-            <i class="fas fa-tags"></i>
-            <span>Categories</span>
-        </a>
-    </li>
-
-    <li class="nav-item">
-        <a class="nav-link" href="#">
-            <i class="fas fa-coins"></i>
-            <span>Budgets</span>
-        </a>
-    </li>
-
-    <li class="nav-item">
-        <a class="nav-link" href="#">
-            <i class="fas fa-exchange-alt"></i>
-            <span>Transactions</span>
-        </a>
-    </li>
-
-    <li class="nav-item">
-        <a class="nav-link" href="#">
-            <i class="fas fa-bullseye"></i>
-            <span>Goals</span>
-        </a>
-    </li>
-
-    <li class="nav-item">
-        <a class="nav-link" href="#">
-            <i class="fas fa-chart-pie"></i>
-            <span>Reports</span>
-        </a>
-    </li>
-
-    <hr class="sidebar-divider d-none d-md-block">
-
-    <div class="text-center d-none d-md-inline">
-        <button class="rounded-circle border-0" id="sidebarToggle"></button>
-    </div>
-
-</ul>
-
-<!-- Content Wrapper -->
-<div id="content-wrapper" class="d-flex flex-column">
-
-    <div id="content">
-
-        <!-- Topbar -->
-        <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
-
-            <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
-                <i class="fa fa-bars"></i>
-            </button>
-
-            <ul class="navbar-nav ml-auto">
-
-                <div class="topbar-divider d-none d-sm-block"></div>
-
-                <li class="nav-item dropdown no-arrow">
-                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown"
-                       role="button" data-toggle="dropdown">
-
-                        <span class="mr-2 d-none d-lg-inline text-gray-600 small">
-                            {{ request.user.username }}
-                        </span>
-
-                        <img class="img-profile rounded-circle"
-                             src="{% static 'img/undraw_profile.svg' %}">
-                    </a>
-
-                    <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in">
-
-                        <a class="dropdown-item" href="#">
-                            <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-                            Profile
-                        </a>
-
-                        <div class="dropdown-divider"></div>
-
-                        <a class="dropdown-item" href="{% url 'logout' %}">
-                            <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                            Logout
-                        </a>
-
-                    </div>
-                </li>
-
-            </ul>
-
-        </nav>
-
-        <!-- PAGE CONTENT -->
-        <div class="container-fluid">
-
-            {% block content %}
-            {% endblock %}
-
-        </div>
-
-    </div>
-
-    <!-- Footer -->
-    <footer class="sticky-footer bg-white">
-        <div class="container my-auto">
-            <div class="copyright text-center my-auto">
-                <span>Expense Tracker</span>
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{% url 'index' %}">
+            <div class="sidebar-brand-icon">
+                <i class="fas fa-wallet"></i>
             </div>
+            <div class="sidebar-brand-text mx-3">Expense Tracker</div>
+        </a>
+
+        <hr class="sidebar-divider my-0">
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'index' %}">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <hr class="sidebar-divider">
+
+        <!-- Accounts -->
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'account' %}">
+                <i class="fas fa-wallet"></i>
+                <span>Accounts</span>
+            </a>
+        </li>
+
+        <!-- Categories -->
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'category' %}">
+                <i class="fas fa-tags"></i>
+                <span>Categories</span>
+            </a>
+        </li>
+
+        <!-- Budgets -->
+        <li class="nav-item">
+            <a class="nav-link" href="#">
+                <i class="fas fa-coins"></i>
+                <span>Budgets</span>
+            </a>
+        </li>
+
+        <!-- Transactions -->
+        <li class="nav-item">
+            <a class="nav-link" href="#">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Transactions</span>
+            </a>
+        </li>
+
+        <!-- Goals -->
+        <li class="nav-item">
+            <a class="nav-link" href="#">
+                <i class="fas fa-bullseye"></i>
+                <span>Goals</span>
+            </a>
+        </li>
+
+        <!-- Reports -->
+        <li class="nav-item">
+            <a class="nav-link" href="#">
+                <i class="fas fa-chart-pie"></i>
+                <span>Reports</span>
+            </a>
+        </li>
+    </ul>
+    <!-- END SIDEBAR -->
+
+    <div id="content-wrapper" class="d-flex flex-column">
+
+        <div id="content">
+
+            <!-- TOPBAR -->
+            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+
+                <button class="btn btn-link d-md-none rounded-circle mr-3">
+                    <i class="fa fa-bars"></i>
+                </button>
+
+                <ul class="navbar-nav ml-auto">
+
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">
+                                {{ request.user.username }}
+                            </span>
+                        </a>
+
+                        <div class="dropdown-menu dropdown-menu-right shadow">
+                            <a class="dropdown-item" href="{% url 'logout' %}">
+                                Logout
+                            </a>
+                        </div>
+                    </li>
+
+                </ul>
+
+            </nav>
+            <!-- END TOPBAR -->
+
+            <!-- CONTENT -->
+            <div class="container-fluid">
+                {% block content %}
+                {% endblock %}
+            </div>
+
         </div>
-    </footer>
+
+        <!-- FOOTER -->
+        <footer class="sticky-footer bg-white">
+            <div class="container my-auto">
+                <div class="text-center my-auto">
+                    <span>© Expense Tracker</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
 
 </div>
-```
 
-</div>
-
-<a class="scroll-to-top rounded" href="#page-top">
-    <i class="fas fa-angle-up"></i>
-</a>
-
+<!-- JS -->
 <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
-
 <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
-
-<script src="{% static 'vendor/jquery-easing/jquery.easing.min.js' %}"></script>
-
 <script src="{% static 'js/sb-admin-2.min.js' %}"></script>
 
 </body>
