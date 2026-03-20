@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Add Transaction{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 text-gray-800">Add Transaction</h1>
+
+    <a href="{% url 'transactions' %}" class="btn btn-secondary">
+        Back
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">
+            New Transaction
+        </h6>
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Amount</label>
+                {{ form.amount }}
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                {{ form.category }}
+            </div>
+
+            <div class="form-group">
+                <label>Account</label>
+                {{ form.account }}
+            </div>
+
+            <div class="form-group">
+                <label>Date</label>
+                {{ form.date }}
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                {{ form.description }}
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Add Transaction
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
