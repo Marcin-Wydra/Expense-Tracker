@@ -27,6 +27,7 @@ urlpatterns = [
     path("users/", include("users.urls")),
     path("category/", include("categories.urls")),
     path("accounts/", include("accounts.urls")),
+    path("transactions/", include("transactions.urls")),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 handler404 = error_404
