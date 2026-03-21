@@ -6,3 +6,4 @@ class TransactionForm(forms.ModelForm):
     class Meta:
         model = Transaction
         fields = ["amount", "date", "description", "category", "account"]
+        widgets = {"date": forms.DateInput(attrs={"type": "date"})}
