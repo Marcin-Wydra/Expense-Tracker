@@ -1,5 +1,5 @@
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect, render, get_object_or_404
 
 from categories.forms import CategoryForm
 from categories.models import Category
@@ -28,7 +28,7 @@ def category(request):
 
 @login_required()
 def delete_category(request, pk):
-    category = Category.objects.get(id=pk)
+    category = get_object_or_404(Category, id=pk, user=request.user)
 
     if request.method == "POST":
         category.delete()
@@ -37,7 +37,7 @@ def delete_category(request, pk):
 
 @login_required()
 def update_category(request, pk):
-    category = Category.objects.get(id=pk)
+    category = get_object_or_404(Category, id=pk, user=request.user)
 
     if request.method == "POST":
         form = CategoryForm(request.POST, instance=category)
