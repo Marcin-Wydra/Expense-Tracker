@@ -1,5 +1,5 @@
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 
 from .forms import AccountForm
 from .models import Account
@@ -33,7 +33,7 @@ def add_account(request):
 
 @login_required
 def edit_account(request, pk):
-    account = Account.objects.get(id=pk)
+    account = get_object_or_404(Account, pk=pk, user=request.user)
 
     if request.method == "POST":
         form = AccountForm(request.POST, instance=account)
@@ -42,15 +42,15 @@ def edit_account(request, pk):
 
             return redirect("account")
 
-        else:
-            form = AccountForm(instance=account)
+    else:
+        form = AccountForm(instance=account)
 
         return render(request, "add_account.html", {"form": form})
 
 
 @login_required
 def delete_account(request, pk):
-    account = Account.objects.get(id=pk, user=request.user)
+    account = get_object_or_404(Account, pk=pk, user=request.user)
 
     if request.method == "POST":
         account.delete()
