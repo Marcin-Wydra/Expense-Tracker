@@ -16,9 +16,8 @@ def add_transaction(request):
         form.fields["account"].queryset = Account.objects.filter(user=request.user)
 
         if form.is_valid():
-            transaction = form.save(commit=False)
-            transaction.user = request.user
-            transaction.save()
+            form.instance.user = request.user
+            form.save()
 
             return redirect("transactions")
     else:
