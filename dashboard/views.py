@@ -15,11 +15,17 @@ def index(request):
     )
 
     income = (
-        transactions.filter(type="INCOME").aggregate(total=Sum("amount"))["total"] or 0
+        transactions.filter(category__type="INCOME").aggregate(total=Sum("amount"))[
+            "total"
+        ]
+        or 0
     )
 
     expense = (
-        transactions.filter(type="EXPENSE").aggregate(total=Sum("amount"))["total"] or 0
+        transactions.filter(category__type="EXPENSE").aggregate(total=Sum("amount"))[
+            "total"
+        ]
+        or 0
     )
 
     balance = income - expense
