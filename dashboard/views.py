@@ -34,7 +34,7 @@ def index(request):
         "income": income,
         "expense": expense,
         "balance": balance,
-        "transactions": transactions.order_by("-date"),
+        "transactions": transactions.order_by("-date")[:5],
     }
 
     return render(request, "index.html", context)
