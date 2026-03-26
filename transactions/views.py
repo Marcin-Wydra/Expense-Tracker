@@ -22,6 +22,8 @@ def add_transaction(request):
             return redirect("transactions")
     else:
         form = TransactionForm()
+        form.fields["category"].queryset = Category.objects.filter(user=request.user)
+        form.fields["account"].queryset = Account.objects.filter(user=request.user)
 
     return render(request, "add_transaction.html", {"form": form})
 
