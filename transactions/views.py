@@ -30,4 +30,27 @@ def add_transaction(request):
 def view_transactions(request):
     transactions = Transaction.objects.filter(user=request.user)
 
+    search = request.GET.get("search")
+    type = request.GET.get("type")
+    min_amount = request.GET.get("min_amount")
+    max_amount = request.GET.get("max_amount")
+    sort_by = request.GET.get("sort_by")
+
+    if search:
+        transactions = transactions.filter(description__icontains=search)
+
+    if type:
+        transactions = transactions.filter(type=type)
+
+    if min_amount:
+        transactions = transactions.filter(amount__gte=min_amount)
+
+    if max_amount:
+        transactions = transactions.filter(amount__lte=max_amount)
+
+    if sort_by:
+        transactions = transactions.order_by(sort_by)
+    else:
+        transactions = transactions.order_by("-date")
+
     return render(request, "transactions.html", {"transactions": transactions})
