@@ -11,6 +11,60 @@
     </a>
 </div>
 
+<!-- 🔥 FILTER FORM -->
+<div class="card shadow mb-4">
+    <div class="card-body">
+
+        <form method="GET" class="row g-2">
+
+            <div class="col-md-3">
+                <input type="text" name="search" class="form-control"
+                       placeholder="Search description"
+                       value="{{ request.GET.search }}">
+            </div>
+
+            <div class="col-md-2">
+                <select name="type" class="form-control">
+                    <option value="">All types</option>
+                    <option value="INCOME" {% if request.GET.type == "INCOME" %}selected{% endif %}>Income</option>
+                    <option value="EXPENSE" {% if request.GET.type == "EXPENSE" %}selected{% endif %}>Expense</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <input type="number" step="0.01" name="min_amount"
+                       class="form-control"
+                       placeholder="Min amount"
+                       value="{{ request.GET.min_amount }}">
+            </div>
+
+            <div class="col-md-2">
+                <input type="number" step="0.01" name="max_amount"
+                       class="form-control"
+                       placeholder="Max amount"
+                       value="{{ request.GET.max_amount }}">
+            </div>
+
+            <div class="col-md-2">
+                <select name="sort_by" class="form-control">
+                    <option value="">Sort</option>
+                    <option value="amount" {% if request.GET.sort_by == "amount" %}selected{% endif %}>Amount ↑</option>
+                    <option value="-amount" {% if request.GET.sort_by == "-amount" %}selected{% endif %}>Amount ↓</option>
+                    <option value="date" {% if request.GET.sort_by == "date" %}selected{% endif %}>Date ↑</option>
+                    <option value="-date" {% if request.GET.sort_by == "-date" %}selected{% endif %}>Date ↓</option>
+                </select>
+            </div>
+
+            <div class="col-md-1 d-flex">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- 🔥 TABLE -->
 <div class="card shadow mb-4">
 
     <div class="card-header py-3">
@@ -48,7 +102,7 @@
                 {% empty %}
                     <tr>
                         <td colspan="5" class="text-center text-muted">
-                            No transactions yet
+                            No transactions found
                         </td>
                     </tr>
                 {% endfor %}
