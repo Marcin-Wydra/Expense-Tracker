@@ -3,7 +3,7 @@ from django.shortcuts import render, redirect
 
 from accounts.models import Account
 from categories.models import Category
-from transactions.forms import TransactionForm
+from transactions.forms import TransactionForm, CSVUploadForm
 from transactions.models import Transaction
 
 
@@ -25,7 +25,7 @@ def add_transaction(request):
         form.fields["category"].queryset = Category.objects.filter(user=request.user)
         form.fields["account"].queryset = Account.objects.filter(user=request.user)
 
-    return render(request, "add_transaction.html", {"form": form})
+    return render(request, "transactions/add_transaction.html", {"form": form})
 
 
 @login_required
@@ -55,4 +55,21 @@ def view_transactions(request):
     else:
         transactions = transactions.order_by("-date")
 
-    return render(request, "transactions.html", {"transactions": transactions})
+    return render(
+        request, "transactions/transactions.html", {"transactions": transactions}
+    )
+
+
+# TODO
+@login_required
+def import_transactions(request):
+    if request.method == "POST":
+        form = CSVUploadForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            _ = form.cleaned_data["file"]
+            return redirect("transactions")
+    else:
+        form = CSVUploadForm()
+
+    return render(request, "transactions/add_csv.html", {"form": form})
