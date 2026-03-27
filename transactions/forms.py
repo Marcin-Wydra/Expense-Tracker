@@ -7,3 +7,7 @@ class TransactionForm(forms.ModelForm):
         model = Transaction
         fields = ["amount", "date", "description", "category", "account"]
         widgets = {"date": forms.DateInput(attrs={"type": "date"})}
+
+
+class CSVUploadForm(forms.Form):
+    file = forms.FileField()
