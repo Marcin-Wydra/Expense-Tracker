@@ -41,8 +41,11 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django_extensions",
+    "debug_toolbar",
+    "silk",
 ]
-EXTERNAL_APPS = [
+INSTALLED_EXTENSIONS = [
     "transactions",
     "accounts",
     "categories",
@@ -53,7 +56,7 @@ EXTERNAL_APPS = [
     "dashboard",
     "users",
 ]
-INSTALLED_APPS += EXTERNAL_APPS
+INSTALLED_APPS += INSTALLED_EXTENSIONS
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -63,6 +66,8 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "debug_toolbar.middleware.DebugToolbarMiddleware",
+    "silk.middleware.SilkyMiddleware",
 ]
 
 ROOT_URLCONF = "core.urls"
@@ -139,4 +144,8 @@ LOGIN_REDIRECT_URL = "/index/"
 STATICFILES_DIRS = [
     BASE_DIR / "static",
     "/var/www/static/",
+]
+
+INTERNAL_IPS = [
+    "127.0.0.1",
 ]
