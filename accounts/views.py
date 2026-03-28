@@ -9,7 +9,7 @@ from .models import Account
 def account(request):
     accounts = Account.objects.filter(user=request.user)
 
-    return render(request, "accounts.html", {"accounts": accounts})
+    return render(request, "accounts/accounts.html", {"accounts": accounts})
 
 
 @login_required
@@ -28,7 +28,7 @@ def add_account(request):
     else:
         form = AccountForm()
 
-    return render(request, "add_account.html", {"form": form})
+    return render(request, "accounts/add_account.html", {"form": form})
 
 
 @login_required
@@ -45,7 +45,7 @@ def edit_account(request, pk):
     else:
         form = AccountForm(instance=account)
 
-        return render(request, "add_account.html", {"form": form})
+        return render(request, "accounts/add_account.html", {"form": form})
 
 
 @login_required
