@@ -23,7 +23,9 @@ def category(request):
         form = CategoryForm()
 
     categories = Category.objects.filter(user=request.user)
-    return render(request, "categories.html", {"categories": categories, "form": form})
+    return render(
+        request, "categories/categories.html", {"categories": categories, "form": form}
+    )
 
 
 @login_required()
@@ -52,4 +54,4 @@ def update_category(request, pk):
     else:
         form = CategoryForm(instance=category)
 
-    return render(request, "category_update.html", {"form": form})
+    return render(request, "categories/category_update.html", {"form": form})
