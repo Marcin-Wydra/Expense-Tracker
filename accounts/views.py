@@ -1,15 +1,18 @@
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, redirect, get_object_or_404
-
+from django.views.generic import ListView
 from .forms import AccountForm
 from .models import Account
 
 
-@login_required
-def account(request):
-    accounts = Account.objects.filter(user=request.user)
+class AccountListView(LoginRequiredMixin, ListView):
+    model = Account
+    template_name = "accounts/accounts.html"
+    context_object_name = "accounts"
 
-    return render(request, "accounts/accounts.html", {"accounts": accounts})
+    def get_queryset(self):
+        return Account.objects.filter(user=self.request.user)
 
 
 @login_required
