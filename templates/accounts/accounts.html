@@ -33,14 +33,13 @@
                         <td>{{ account.name }}</td>
 
                         <td>
-                            <a href="#" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="{% url 'edit_account' account.pk %}" class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
 
-                            <form method="POST" action="{% url 'delete_account' account.pk %}" style="display:inline;">
-                                {% csrf_token %}
-                                <button type="submit" class="btn btn-danger btn-sm">
-                                    Delete
-                                </button>
-                            </form>
+                            <a href="{% url 'delete_account' account.pk %}" class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
                         </td>
                     </tr>
                 {% empty %}
