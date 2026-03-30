@@ -1,8 +1,8 @@
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import redirect, get_object_or_404
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView
+from django.views.generic import ListView, CreateView, UpdateView
 from .forms import AccountForm
 from .models import Account
 
@@ -27,21 +27,14 @@ class AccountCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-@login_required
-def edit_account(request, pk):
-    account = get_object_or_404(Account, pk=pk, user=request.user)
+class AccountUpdateView(LoginRequiredMixin, UpdateView):
+    model = Account
+    template_name = "accounts/edit_account.html"
+    form_class = AccountForm
+    success_url = reverse_lazy("account")
 
-    if request.method == "POST":
-        form = AccountForm(request.POST, instance=account)
-        if form.is_valid():
-            form.save()
-
-            return redirect("account")
-
-    else:
-        form = AccountForm(instance=account)
-
-        return render(request, "accounts/add_account.html", {"form": form})
+    def get_queryset(self):
+        return Account.objects.filter(user=self.request.user)
 
 
 @login_required
