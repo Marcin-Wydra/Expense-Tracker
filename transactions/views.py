@@ -1,10 +1,31 @@
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, redirect
-
+from django.urls import reverse_lazy
+from django.views.generic import CreateView
 from accounts.models import Account
 from categories.models import Category
 from transactions.forms import TransactionForm, CSVUploadForm
 from transactions.models import Transaction
+
+
+class CreateTransaction(LoginRequiredMixin, CreateView):
+    model = Transaction
+    form_class = TransactionForm
+    template_name = "transactions/add_transaction.html"
+    success_url = reverse_lazy("transactions")
+
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        form.fields["category"].queryset = Category.objects.filter(
+            user=self.request.user
+        )
+        form.fields["account"].queryset = Account.objects.filter(user=self.request.user)
+        return form
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super().form_valid(form)
 
 
 @login_required
