@@ -2,7 +2,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
-from django.views.generic import CreateView
+from django.views.generic import CreateView, ListView
 from accounts.models import Account
 from categories.models import Category
 from transactions.forms import TransactionForm, CSVUploadForm
@@ -28,57 +28,38 @@ class CreateTransaction(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-@login_required
-def add_transaction(request):
-    if request.method == "POST":
-        form = TransactionForm(request.POST)
+class TransactionList(LoginRequiredMixin, ListView):
+    model = Transaction
+    template_name = "transactions/transactions.html"
+    context_object_name = "transactions"
 
-        form.fields["category"].queryset = Category.objects.filter(user=request.user)
-        form.fields["account"].queryset = Account.objects.filter(user=request.user)
+    def get_queryset(self):
+        transactions = Transaction.objects.filter(user=self.request.user)
 
-        if form.is_valid():
-            form.instance.user = request.user
-            form.save()
+        search = self.request.GET.get("search")
+        type = self.request.GET.get("type")
+        min_amount = self.request.GET.get("min_amount")
+        max_amount = self.request.GET.get("max_amount")
+        sort_by = self.request.GET.get("sort_by")
 
-            return redirect("transactions")
-    else:
-        form = TransactionForm()
-        form.fields["category"].queryset = Category.objects.filter(user=request.user)
-        form.fields["account"].queryset = Account.objects.filter(user=request.user)
+        if search:
+            transactions = transactions.filter(description__icontains=search)
 
-    return render(request, "transactions/add_transaction.html", {"form": form})
+        if type:
+            transactions = transactions.filter(category__type=type)
 
+        if min_amount:
+            transactions = transactions.filter(amount__gte=min_amount)
 
-@login_required
-def view_transactions(request):
-    transactions = Transaction.objects.filter(user=request.user)
+        if max_amount:
+            transactions = transactions.filter(amount__lte=max_amount)
 
-    search = request.GET.get("search")
-    type = request.GET.get("type")
-    min_amount = request.GET.get("min_amount")
-    max_amount = request.GET.get("max_amount")
-    sort_by = request.GET.get("sort_by")
+        if sort_by:
+            transactions = transactions.order_by(sort_by)
+        else:
+            transactions = transactions.order_by("-date")
 
-    if search:
-        transactions = transactions.filter(description__icontains=search)
-
-    if type:
-        transactions = transactions.filter(type=type)
-
-    if min_amount:
-        transactions = transactions.filter(amount__gte=min_amount)
-
-    if max_amount:
-        transactions = transactions.filter(amount__lte=max_amount)
-
-    if sort_by:
-        transactions = transactions.order_by(sort_by)
-    else:
-        transactions = transactions.order_by("-date")
-
-    return render(
-        request, "transactions/transactions.html", {"transactions": transactions}
-    )
+        return transactions
 
 
 # TODO
