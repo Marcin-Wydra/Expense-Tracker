@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.contrib.auth.models import User
 from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login
 from django.views import View
 
 from users.forms import RegisterForm, LoginForm
@@ -43,8 +43,3 @@ class RegisterView(View):
             return redirect("index")
 
         return render(request, "auth/register.html", {"form": form})
-
-
-def logout_view(request):
-    logout(request)
-    return redirect(settings.LOGIN_URL)
