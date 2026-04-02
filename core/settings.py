@@ -139,7 +139,7 @@ USE_TZ = True
 STATIC_URL = "static/"
 
 LOGIN_URL = "/users/login/"
-LOGIN_REDIRECT_URL = "/index/"
+LOGIN_REDIRECT_URL = "/"
 
 STATICFILES_DIRS = [
     BASE_DIR / "static",
