@@ -30,19 +30,19 @@ class LoginView(View):
         return render(request, "auth/login.html", {"form": form})
 
 
-def register_view(request):
-    if request.method == "POST":
+class RegisterView(View):
+    def get(self, request):
+        form = RegisterForm()
+        return render(request, "auth/register.html", {"form": form})
+
+    def post(self, request):
         form = RegisterForm(request.POST)
         if form.is_valid():
             user = form.save()
-
             login(request, user)
             return redirect("index")
-        else:
-            print(form.errors)
-    else:
-        form = RegisterForm()
-    return render(request, "auth/register.html", {"form": form})
+
+        return render(request, "auth/register.html", {"form": form})
 
 
 def logout_view(request):
