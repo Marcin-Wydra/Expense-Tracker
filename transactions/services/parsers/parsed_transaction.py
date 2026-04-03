@@ -10,8 +10,6 @@ class ParsedTransaction:
     description: str
 
     value_date: date
-    value_amount: Decimal
-    value_description: str
     currency = "PLN"
     balance: Decimal
 
