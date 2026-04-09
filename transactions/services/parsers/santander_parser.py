@@ -1,6 +1,5 @@
 from datetime import datetime
 from decimal import Decimal
-from pathlib import Path
 import pandas as pd
 
 from transactions.services.parsers.base_parser import BaseParser
@@ -8,9 +7,9 @@ from transactions.services.parsers.parsed_transaction import ParsedTransaction
 
 
 class SantanderParser(BaseParser):
-    def parse_file(self, path: Path) -> list[ParsedTransaction]:
+    def parse_file(self, file) -> list[ParsedTransaction]:
         df = pd.read_csv(
-            path,
+            file,
             sep=",",
             encoding="utf-8",
             dtype=str,
