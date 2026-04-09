@@ -7,6 +7,7 @@ from accounts.models import Account
 from categories.models import Category
 from transactions.forms import TransactionForm, CSVUploadForm
 from transactions.models import Transaction
+from transactions.services.parsers.santander_parser import SantanderParser
 
 
 class CreateTransaction(LoginRequiredMixin, CreateView):
@@ -62,14 +63,18 @@ class TransactionList(LoginRequiredMixin, ListView):
         return transactions
 
 
-# TODO
 @login_required
 def import_transactions(request):
     if request.method == "POST":
         form = CSVUploadForm(request.POST, request.FILES)
 
         if form.is_valid():
-            _ = form.cleaned_data["file"]
+            uploaded_file = form.cleaned_data["file"]
+
+            parser = SantanderParser()
+            transaction = parser.parse_file(uploaded_file)
+            print(transaction)
+
             return redirect("transactions")
     else:
         form = CSVUploadForm()
