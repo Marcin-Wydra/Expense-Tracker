@@ -15,6 +15,7 @@ class SantanderParser(BaseParser):
             dtype=str,
             keep_default_na=False,
             header=None,
+            skiprows=1,
         )
 
         results: list[ParsedTransaction] = []
@@ -26,11 +27,13 @@ class SantanderParser(BaseParser):
         return results
 
     def _parse_row(self, row) -> ParsedTransaction | None:
-        amount = Decimal(row[5].replace(",", "."))
+        amount = Decimal(row.iloc[5].replace(",", "."))
+        balance = Decimal(row.iloc[6].replace(",", "."))
 
         return ParsedTransaction(
-            date=datetime.strptime(row[0], "%d/%m/%Y").date(),
-            value_date=datetime.strptime(row[1], "%d/%m/%Y").date(),
+            date=datetime.strptime(row.iloc[0], "%d-%m-%Y").date(),
+            value_date=datetime.strptime(row.iloc[1], "%d-%m-%Y").date(),
             amount=amount,
-            description=row[2],
+            description=row.iloc[2],
+            balance=balance,
         )
