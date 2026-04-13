@@ -2,7 +2,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.utils import timezone
 from django.db.models import Sum
 from django.views.generic import TemplateView
-
+from goals.models import Goal
 from transactions.models import Transaction
 
 
@@ -32,6 +32,8 @@ class IndexView(LoginRequiredMixin, TemplateView):
             or 0
         )
 
+        goals = Goal.objects.filter(user=self.request.user)
+
         balance = income - expense
 
         context["income"] = income
@@ -40,5 +42,6 @@ class IndexView(LoginRequiredMixin, TemplateView):
         context["transactions"] = transactions.select_related("category").order_by(
             "-date"
         )[:5]
+        context["goals"] = goals
 
         return context

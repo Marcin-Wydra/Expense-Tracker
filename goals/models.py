@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import models
+from django.db.models import Sum
 
 
 class Goal(models.Model):
@@ -13,3 +14,9 @@ class Goal(models.Model):
 
     def __str__(self):
         return self.name
+
+    def current_amount(self):
+        return self.contributions.aggregate(total=Sum("contributions"))["total"] or 0
+
+    def progress(self):
+        return int((self.current_amount() / self.target_amount) * 100)
