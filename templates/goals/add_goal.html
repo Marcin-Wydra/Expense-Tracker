@@ -1,10 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Add Goal{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 text-gray-800">Add Goal</h1>
+
+    <a href="{% url 'index' %}" class="btn btn-secondary">
+        Back
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">
+            New Goal
+        </h6>
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Name</label>
+                {{ form.name }}
+            </div>
+
+            <div class="form-group">
+                <label>Target Amount</label>
+                {{ form.target_amount }}
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Add Goal
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
