@@ -1,6 +1,6 @@
+import os
 from datetime import datetime
 from decimal import Decimal
-import pandas as pd
 
 from transactions.services.parsers.base_parser import BaseParser
 from transactions.services.parsers.parsed_transaction import ParsedTransaction
@@ -8,32 +8,51 @@ from transactions.services.parsers.parsed_transaction import ParsedTransaction
 
 class SantanderParser(BaseParser):
     def parse_file(self, file) -> list[ParsedTransaction]:
-        df = pd.read_csv(
-            file,
-            sep=",",
-            encoding="utf-8",
-            dtype=str,
-            keep_default_na=False,
-            header=None,
-            skiprows=1,
-        )
-
         results: list[ParsedTransaction] = []
 
-        for _, row in df.iterrows():
+        if isinstance(file, (str, bytes, os.PathLike)):
+            f = open(file, encoding="utf-8-sig", newline="")
+            content = f.read()
+            f.close()
+        else:
+            raw = file.read()
+            content = raw.decode("utf-8-sig")
+
+        for line in content.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+
+            if line.startswith('"') and line.endswith('"'):
+                line = line[1:-1]
+
+            line = line.replace('""', "\x00")
+            row = line.split(",")
+            row = [field.replace("\x00", "") for field in row]
+
+            if len(row) < 7:
+                continue
+
             parsed = self._parse_row(row)
             if parsed is not None:
                 results.append(parsed)
+
         return results
 
-    def _parse_row(self, row) -> ParsedTransaction | None:
-        amount = Decimal(row.iloc[5].replace(",", "."))
-        balance = Decimal(row.iloc[6].replace(",", "."))
+    def _parse_row(self, row: list[str]) -> ParsedTransaction | None:
+        def clean_num(s: str) -> str:
+            return (
+                s.strip()
+                .strip('"')
+                .replace("\xa0", "")
+                .replace(" ", "")
+                .replace(",", ".")
+            )
 
         return ParsedTransaction(
-            date=datetime.strptime(row.iloc[0], "%d-%m-%Y").date(),
-            value_date=datetime.strptime(row.iloc[1], "%d-%m-%Y").date(),
-            amount=amount,
-            description=row.iloc[2],
-            balance=balance,
+            date=datetime.strptime(row[0].strip(), "%d-%m-%Y").date(),
+            value_date=datetime.strptime(row[1].strip(), "%d-%m-%Y").date(),
+            description=row[2].strip(),
+            amount=Decimal(clean_num(row[5])),
+            balance=Decimal(clean_num(row[6])),
         )
