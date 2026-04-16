@@ -72,7 +72,18 @@ def import_transactions(request):
             uploaded_file = form.cleaned_data["file"]
 
             parser = SantanderParser()
-            parser.parse_file(uploaded_file)
+            transactions = parser.parse_file(uploaded_file)
+
+            for t in transactions:
+                transaction = Transaction(
+                    date=t.date,
+                    amount=t.amount,
+                    description=t.description,
+                    user=request.user,
+                    account=form.cleaned_data["account"],
+                    category=None,
+                )
+                transaction.save()
 
             return redirect("transactions")
     else:
