@@ -10,7 +10,7 @@ class CreateGoalView(LoginRequiredMixin, CreateView):
     model = Goal
     form_class = GoalForm
     template_name = "goals/add_goal.html"
-    success_url = reverse_lazy("dashboard")
+    success_url = reverse_lazy("index")
 
     def form_valid(self, form):
         form.instance.user = self.request.user
