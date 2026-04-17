@@ -67,6 +67,7 @@ class TransactionList(LoginRequiredMixin, ListView):
 def import_transactions(request):
     if request.method == "POST":
         form = CSVUploadForm(request.POST, request.FILES)
+        form.fields["account"].queryset = Account.objects.filter(user=request.user)
 
         if form.is_valid():
             uploaded_file = form.cleaned_data["file"]
@@ -88,5 +89,6 @@ def import_transactions(request):
             return redirect("transactions")
     else:
         form = CSVUploadForm()
+        form.fields["account"].queryset = Account.objects.filter(user=request.user)
 
     return render(request, "transactions/add_csv.html", {"form": form})

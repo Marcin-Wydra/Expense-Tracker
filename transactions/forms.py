@@ -1,4 +1,6 @@
 from django import forms
+
+from accounts.models import Account
 from transactions.models import Transaction
 
 
@@ -11,3 +13,4 @@ class TransactionForm(forms.ModelForm):
 
 class CSVUploadForm(forms.Form):
     file = forms.FileField()
+    account = forms.ModelChoiceField(queryset=Account.objects.none())
