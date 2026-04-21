@@ -17,8 +17,8 @@ class SantanderParser(BaseParser):
         else:
             raw = file.read()
             content = raw.decode("utf-8-sig")
-
-        for line in content.splitlines():
+        content = content.splitlines()[1:]
+        for line in content:
             line = line.strip()
             if not line:
                 continue
