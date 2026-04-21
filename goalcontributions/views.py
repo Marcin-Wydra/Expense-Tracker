@@ -3,9 +3,11 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
 
+from accounts.models import Account
 from categories.models import Category
 from goalcontributions.forms import GoalContributionsForm
 from goalcontributions.models import GoalContribution
+from goals.models import Goal
 from transactions.models import Transaction
 
 
@@ -27,3 +29,9 @@ class CreateGoalContribution(LoginRequiredMixin, CreateView):
         )
         transaction.save()
         return validated_form
+
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        form.fields["goal"].queryset = Goal.objects.filter(user=self.request.user)
+        form.fields["account"].queryset = Account.objects.filter(user=self.request.user)
+        return form
