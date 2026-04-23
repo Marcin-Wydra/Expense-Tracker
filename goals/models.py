@@ -16,7 +16,7 @@ class Goal(models.Model):
         return self.name
 
     def current_amount(self):
-        return self.contributions.aggregate(total=Sum("contributions"))["total"] or 0
+        return self.contributions.aggregate(total=Sum("amount"))["total"] or 0
 
     def progress(self):
         return int((self.current_amount() / self.target_amount) * 100)
