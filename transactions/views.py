@@ -37,6 +37,11 @@ class TransactionList(LoginRequiredMixin, ListView):
     def get_queryset(self):
         transactions = Transaction.objects.filter(user=self.request.user)
 
+        account = self.request.GET.get("account")
+
+        if account:
+            transactions = transactions.filter(account=account)
+
         search = self.request.GET.get("search")
         type = self.request.GET.get("type")
         min_amount = self.request.GET.get("min_amount")
@@ -61,6 +66,11 @@ class TransactionList(LoginRequiredMixin, ListView):
             transactions = transactions.order_by("-date")
 
         return transactions
+
+    def get_context_data(self, *, object_list=None, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["accounts"] = Account.objects.filter(user=self.request.user)
+        return context
 
 
 @login_required
