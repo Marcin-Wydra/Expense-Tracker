@@ -1,3 +1,17 @@
-# from django.shortcuts import render
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.urls import reverse_lazy
+from django.views.generic import CreateView
+
+from rules.forms import RuleForm
+from rules.models import Rule
 
 
+class CreateRule(LoginRequiredMixin, CreateView):
+    model = Rule
+    form_class = RuleForm
+    template_name = "rules/add_rule.html"
+    success_url = reverse_lazy("index")
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super().form_valid(form)
