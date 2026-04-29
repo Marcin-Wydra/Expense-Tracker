@@ -3,6 +3,8 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, ListView
+
+from rules.services.categorizer import categorize
 from accounts.models import Account
 from categories.models import Category
 from transactions.forms import TransactionForm, CSVUploadForm
@@ -95,6 +97,7 @@ def import_transactions(request):
                     category=None,
                 )
                 transaction.save()
+                categorize(transaction, request.user)
 
             return redirect("transactions")
     else:
