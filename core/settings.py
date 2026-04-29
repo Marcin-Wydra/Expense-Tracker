@@ -55,6 +55,7 @@ INSTALLED_EXTENSIONS = [
     "goalcontributions",
     "dashboard",
     "users",
+    "rules",
 ]
 INSTALLED_APPS += INSTALLED_EXTENSIONS
 
