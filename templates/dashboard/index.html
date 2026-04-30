@@ -2,109 +2,159 @@
 
 {% block content %}
 
-<div class="container-fluid">
+    <div class="container-fluid">
 
-    <!-- 🔥 CARDS (income / expense / balance) -->
-    <div class="row">
+        <!-- 🔥 CARDS (income / expense / balance) -->
+        <div class="row">
 
-        <!-- Income -->
-        <div class="col-xl-4 col-md-6 mb-4">
-            <div class="card border-left-success shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
-                        Income
-                    </div>
-                    <div class="h5 mb-0 font-weight-bold text-gray-800">
-                        {{ income }} zł
-                    </div>
-                </div>
-            </div>
-        </div>
+            <!-- 🔥 GOALS -->
+            <div class="row">
+                <div class="col-lg-12">
 
-        <!-- Expense -->
-        <div class="col-xl-4 col-md-6 mb-4">
-            <div class="card border-left-danger shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
-                        Expense
-                    </div>
-                    <div class="h5 mb-0 font-weight-bold text-gray-800">
-                        {{ expense }} zł
-                    </div>
-                </div>
-            </div>
-        </div>
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">
+                                Your Goals
+                            </h6>
+                        </div>
 
-        <!-- Balance -->
-        <div class="col-xl-4 col-md-6 mb-4">
-            <div class="card border-left-primary shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                        Balance
-                    </div>
-                    <div class="h5 mb-0 font-weight-bold text-gray-800">
-                        {{ balance }} zł
-                    </div>
-                </div>
-            </div>
-        </div>
+                        <div class="card-body">
 
-    </div>
+                            {% if goals %}
+                                {% for goal in goals %}
+                                    <div class="mb-4">
+                                        <h6 class="font-weight-bold">
+                                            {{ goal.name }}
+                                            <span class="float-right">
+                                    {{ goal.progress }}%
+                                </span>
+                                        </h6>
 
-    <!-- 🔥 TRANSAKCJE -->
-    <div class="row">
-        <div class="col-lg-12">
+                                        <div class="progress">
+                                            <div
+                                                    class="progress-bar bg-success"
+                                                    role="progressbar"
+                                                    style="width: {{ goal.progress }}%;"
+                                                    aria-valuenow="{{ goal.progress }}"
+                                                    aria-valuemin="0"
+                                                    aria-valuemax="100">
+                                            </div>
+                                        </div>
 
-            <div class="card shadow mb-4">
-                <div class="card-header py-3">
-                    <h6 class="m-0 font-weight-bold text-primary">
-                        Recent Transactions
-                    </h6>
-                </div>
-
-                <div class="card-body">
-
-                    {% if transactions %}
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Category</th>
-                                    <th>Amount</th>
-                                    <th>Type</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                {% for t in transactions %}
-                                <tr>
-                                    <td>{{ t.date }}</td>
-                                    <td>{{ t.category }}</td>
-                                    <td>{{ t.amount }} zł</td>
-
-                                    <td>
-                                        {% if t.type == "INCOME" %}
-                                            <span class="text-success">Income</span>
-                                        {% else %}
-                                            <span class="text-danger">Expense</span>
-                                        {% endif %}
-                                    </td>
-                                </tr>
+                                        <small class="text-muted">
+                                            {{ goal.current_amount }} / {{ goal.target_amount }} zł
+                                        </small>
+                                    </div>
                                 {% endfor %}
-                            </tbody>
-                        </table>
+                            {% else %}
+                                <p>No goals yet.</p>
+                            {% endif %}
+
+                        </div>
                     </div>
-                    {% else %}
-                        <p>No transactions this month.</p>
-                    {% endif %}
 
                 </div>
             </div>
 
-        </div>
-    </div>
 
-</div>
+            <!-- Income -->
+            <div class="col-xl-4 col-md-6 mb-4">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Income
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            {{ income }} zł
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expense -->
+            <div class="col-xl-4 col-md-6 mb-4">
+                <div class="card border-left-danger shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                            Expense
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            {{ expense }} zł
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Balance -->
+            <div class="col-xl-4 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Balance
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            {{ balance }} zł
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 🔥 TRANSAKCJE -->
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            Recent Transactions
+                        </h6>
+                    </div>
+
+                    <div class="card-body">
+
+                        {% if transactions %}
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Category</th>
+                                        <th>Amount</th>
+                                        <th>Type</th>
+                                    </tr>
+                                    </thead>
+
+                                    <tbody>
+                                    {% for t in transactions %}
+                                        <tr>
+                                            <td>{{ t.date }}</td>
+                                            <td>{{ t.category }}</td>
+                                            <td>{{ t.amount }} zł</td>
+
+                                            <td>
+                                                {% if t.type == "INCOME" %}
+                                                    <span class="text-success">Income</span>
+                                                {% else %}
+                                                    <span class="text-danger">Expense</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <p>No transactions this month.</p>
+                        {% endif %}
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
 
 {% endblock %}
