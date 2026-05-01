@@ -2,6 +2,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
 
+from categories.models import Category
 from rules.forms import RuleForm
 from rules.models import Rule
 
@@ -15,3 +16,10 @@ class CreateRule(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.user = self.request.user
         return super().form_valid(form)
+
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        form.fields["category"].queryset = Category.objects.filter(
+            user=self.request.user
+        )
+        return form
