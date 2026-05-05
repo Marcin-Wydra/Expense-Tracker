@@ -33,6 +33,7 @@ urlpatterns = [
     path("goals/", include("goals.urls")),
     path("contributions/", include("goalcontributions.urls")),
     path("rules/", include("rules.urls")),
+    path("budgets/", include("budgets.urls")),
 ]
 urlpatterns += (
     static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
