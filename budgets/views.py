@@ -1,6 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
-from django.views.generic import CreateView
+from django.views.generic import CreateView, ListView
 
 from budgets.forms import BudgetForm
 from budgets.models import Budget
@@ -24,3 +24,12 @@ class CreateBudget(LoginRequiredMixin, CreateView):
             user=self.request.user
         )
         return form
+
+
+class BudgetList(LoginRequiredMixin, ListView):
+    model = Budget
+    template_name = "budgets/budget_list.html"
+    context_object_name = "budgets"
+
+    def get_queryset(self):
+        return Budget.objects.filter(user=self.request.user)
