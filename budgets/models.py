@@ -26,7 +26,7 @@ class Budget(models.Model):
         unique_together = ("user", "period", "category")
 
     def spent(self):
-        return (
+        return abs(
             Transaction.objects.filter(
                 category=self.category,
                 date__year=self.period.year,
