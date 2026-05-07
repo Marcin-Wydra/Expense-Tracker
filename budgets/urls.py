@@ -1,6 +1,8 @@
-from budgets.views import CreateBudget
+from budgets.views import CreateBudget, BudgetList, UpdateBudget
 from django.urls import path
 
 urlpatterns = [
-    path("create", CreateBudget.as_view(), name="add_budget"),
+    path("create/", CreateBudget.as_view(), name="add_budget"),
+    path("", BudgetList.as_view(), name="budget_list"),
+    path("<int:pk>/update/", UpdateBudget.as_view(), name="budget_update"),
 ]
