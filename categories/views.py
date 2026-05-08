@@ -1,57 +1,43 @@
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render, get_object_or_404
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db.models import QuerySet
+from django.forms import BaseModelForm
+from django.http import HttpResponse
+from django.urls import reverse_lazy
+from django.views.generic import DeleteView, UpdateView, CreateView
 
 from categories.forms import CategoryForm
 from categories.models import Category
 
 
-@login_required
-def category(request):
-    if request.method == "POST":
-        form = CategoryForm(request.POST)
+class CreateCategory(LoginRequiredMixin, CreateView):
+    model = Category
+    form_class = CategoryForm
+    success_url = reverse_lazy("category")
+    template_name = "categories/categories.html"
 
-        if form.is_valid():
-            Category.objects.create(
-                name=form.cleaned_data["name"],
-                type=form.cleaned_data["type"],
-                user=request.user,
-            )
+    def form_valid(self, form: BaseModelForm) -> HttpResponse:
+        form.instance.user = self.request.user
+        return super().form_valid(form)
 
-            return redirect("category")
-
-    else:
-        form = CategoryForm()
-
-    categories = Category.objects.filter(user=request.user)
-    return render(
-        request, "categories/categories.html", {"categories": categories, "form": form}
-    )
+    def get_context_data(self, **kwargs) -> dict:
+        context = super().get_context_data(**kwargs)
+        context["categories"] = Category.objects.filter(user=self.request.user)
+        return context
 
 
-@login_required()
-def delete_category(request, pk):
-    category = get_object_or_404(Category, id=pk, user=request.user)
+class DeleteCategory(LoginRequiredMixin, DeleteView):
+    model = Category
+    success_url = reverse_lazy("category")
 
-    if request.method == "POST":
-        category.delete()
-    return redirect("category")
+    def get_queryset(self) -> QuerySet:
+        return Category.objects.filter(user=self.request.user)
 
 
-@login_required()
-def update_category(request, pk):
-    category = get_object_or_404(Category, id=pk, user=request.user)
+class UpdateCategory(LoginRequiredMixin, UpdateView):
+    model = Category
+    success_url = reverse_lazy("category")
+    form_class = CategoryForm
+    template_name = "categories/category_update.html"
 
-    if request.method == "POST":
-        form = CategoryForm(request.POST, instance=category)
-
-        if form.is_valid():
-            category.name = form.cleaned_data["name"]
-            category.type = form.cleaned_data["type"]
-            category.save()
-
-            return redirect("category")
-
-    else:
-        form = CategoryForm(instance=category)
-
-    return render(request, "categories/category_update.html", {"form": form})
+    def get_queryset(self) -> QuerySet:
+        return Category.objects.filter(user=self.request.user)
