@@ -1,5 +1,8 @@
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db.models import QuerySet
+from django.forms import BaseModelForm
+from django.http import HttpResponse, HttpRequest
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, ListView
@@ -18,7 +21,7 @@ class CreateTransaction(LoginRequiredMixin, CreateView):
     template_name = "transactions/add_transaction.html"
     success_url = reverse_lazy("transactions")
 
-    def get_form(self, form_class=None):
+    def get_form(self, form_class=None) -> BaseModelForm:
         form = super().get_form(form_class)
         form.fields["category"].queryset = Category.objects.filter(
             user=self.request.user
@@ -26,7 +29,7 @@ class CreateTransaction(LoginRequiredMixin, CreateView):
         form.fields["account"].queryset = Account.objects.filter(user=self.request.user)
         return form
 
-    def form_valid(self, form):
+    def form_valid(self, form: BaseModelForm) -> HttpResponse:
         form.instance.user = self.request.user
         type = form.instance.category.type
         amount = form.instance.amount
@@ -40,7 +43,7 @@ class TransactionList(LoginRequiredMixin, ListView):
     template_name = "transactions/transactions.html"
     context_object_name = "transactions"
 
-    def get_queryset(self):
+    def get_queryset(self) -> QuerySet:
         transactions = Transaction.objects.filter(user=self.request.user)
 
         account = self.request.GET.get("account")
@@ -73,14 +76,14 @@ class TransactionList(LoginRequiredMixin, ListView):
 
         return transactions
 
-    def get_context_data(self, *, object_list=None, **kwargs):
+    def get_context_data(self, *, object_list=None, **kwargs) -> dict:
         context = super().get_context_data(**kwargs)
         context["accounts"] = Account.objects.filter(user=self.request.user)
         return context
 
 
 @login_required
-def import_transactions(request):
+def import_transactions(request: HttpRequest) -> HttpResponse:
     if request.method == "POST":
         form = CSVUploadForm(request.POST, request.FILES)
         form.fields["account"].queryset = Account.objects.filter(user=request.user)

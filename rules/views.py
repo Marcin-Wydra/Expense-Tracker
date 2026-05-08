@@ -1,4 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.forms import BaseModelForm
+from django.http import HttpResponse
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
 
@@ -13,11 +15,11 @@ class CreateRule(LoginRequiredMixin, CreateView):
     template_name = "rules/add_rule.html"
     success_url = reverse_lazy("index")
 
-    def form_valid(self, form):
+    def form_valid(self, form: BaseModelForm) -> HttpResponse:
         form.instance.user = self.request.user
         return super().form_valid(form)
 
-    def get_form(self, form_class=None):
+    def get_form(self, form_class=None) -> BaseModelForm:
         form = super().get_form(form_class)
         form.fields["category"].queryset = Category.objects.filter(
             user=self.request.user

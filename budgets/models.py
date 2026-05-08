@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.contrib.auth.models import User
 from django.db import models
 from django.db.models import Sum
@@ -25,7 +27,7 @@ class Budget(models.Model):
     class Meta:
         unique_together = ("user", "period", "category")
 
-    def spent(self):
+    def spent(self) -> Decimal | int:
         return abs(
             Transaction.objects.filter(
                 category=self.category,
@@ -35,7 +37,7 @@ class Budget(models.Model):
             or 0
         )
 
-    def progress(self):
+    def progress(self) -> int:
         if self.amount == 0:
             return 0
         else:

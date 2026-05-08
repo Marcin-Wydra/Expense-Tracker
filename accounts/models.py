@@ -11,5 +11,5 @@ class Account(models.Model):
         related_name="accounts",
     )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name

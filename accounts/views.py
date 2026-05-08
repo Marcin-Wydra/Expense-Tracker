@@ -1,6 +1,7 @@
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import redirect, get_object_or_404
+from django.db.models import QuerySet
+from django.forms import BaseModelForm
+from django.http import HttpResponse
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from .forms import AccountForm
@@ -12,7 +13,7 @@ class AccountListView(LoginRequiredMixin, ListView):
     template_name = "accounts/accounts.html"
     context_object_name = "accounts"
 
-    def get_queryset(self):
+    def get_queryset(self) -> QuerySet:
         return Account.objects.filter(user=self.request.user)
 
 
@@ -22,7 +23,7 @@ class AccountCreateView(LoginRequiredMixin, CreateView):
     form_class = AccountForm
     success_url = reverse_lazy("account")
 
-    def form_valid(self, form):
+    def form_valid(self, form: BaseModelForm) -> HttpResponse:
         form.instance.user = self.request.user
         return super().form_valid(form)
 
@@ -33,7 +34,7 @@ class AccountUpdateView(LoginRequiredMixin, UpdateView):
     form_class = AccountForm
     success_url = reverse_lazy("account")
 
-    def get_queryset(self):
+    def get_queryset(self) -> QuerySet:
         return Account.objects.filter(user=self.request.user)
 
 
@@ -42,15 +43,5 @@ class AccountDeleteView(LoginRequiredMixin, DeleteView):
     template_name = "accounts/delete_account.html"
     success_url = reverse_lazy("account")
 
-    def get_queryset(self):
+    def get_queryset(self) -> QuerySet:
         return Account.objects.filter(user=self.request.user)
-
-
-@login_required
-def delete_account(request, pk):
-    account = get_object_or_404(Account, pk=pk, user=request.user)
-
-    if request.method == "POST":
-        account.delete()
-
-    return redirect("account")
