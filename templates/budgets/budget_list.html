@@ -1,76 +1,72 @@
 {% extends "base.html" %}
+{% block title %}Budgets{% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Budgets</h1>
+    <a href="{% url 'add_budget' %}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Add Budget
+    </a>
+</div>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 text-gray-800">Budgets</h1>
-        <a href="{% url 'add_budget' %}" class="btn btn-primary">
-            <i class="fas fa-plus"></i> Add Budget
-        </a>
-    </div>
+{% regroup budgets by period|date:"F Y" as budgets_by_period %}
 
-    {% regroup budgets by period|date:"F Y" as budgets_by_period %}
-
-    {% for period_group in budgets_by_period %}
-
-        <div class="card shadow mb-4">
-            <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">
-                    {{ period_group.grouper }}
-                </h6>
-            </div>
-
-            <div class="card-body">
-                {% for budget in period_group.list %}
-
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <span class="font-weight-bold">{{ budget.category.name }}</span>
-                            <div class="d-flex align-items-center">
-                                <span class="text-muted small mr-3">
-                                    {{ budget.spent }} / {{ budget.amount }} zł
-                                    <span class="ml-2 font-weight-bold
-                                        {% if budget.progress >= 100 %}text-danger
-                                        {% elif budget.progress >= 75 %}text-warning
-                                        {% else %}text-success{% endif %}">
-                                        {{ budget.progress }}%
-                                    </span>
+{% for period_group in budgets_by_period %}
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex align-items-center justify-content-between">
+            <h6 class="m-0 font-weight-bold text-primary">
+                <i class="fas fa-calendar-alt mr-1"></i> {{ period_group.grouper }}
+            </h6>
+            <span class="badge badge-primary badge-pill">{{ period_group.list|length }} budgets</span>
+        </div>
+        <div class="card-body">
+            {% for budget in period_group.list %}
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="font-weight-bold text-gray-800">
+                            <i class="fas fa-tag fa-sm mr-1 text-gray-400"></i>
+                            {{ budget.category.name }}
+                        </span>
+                        <div class="d-flex align-items-center">
+                            <span class="small text-muted mr-3">
+                                {{ budget.spent }} / {{ budget.amount }} zł
+                                <span class="ml-2 font-weight-bold
+                                    {% if budget.progress >= 100 %}text-danger
+                                    {% elif budget.progress >= 75 %}text-warning
+                                    {% else %}text-success{% endif %}">
+                                    {{ budget.progress }}%
                                 </span>
-                                <a href="{% url 'budget_update' budget.pk %}" class="btn btn-sm btn-outline-primary">
-                                    <i class="fas fa-edit"></i> Edit
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="progress" style="height: 20px;">
-                            <div
-                                class="progress-bar
-                                    {% if budget.progress >= 100 %}bg-danger
-                                    {% elif budget.progress >= 75 %}bg-warning
-                                    {% else %}bg-success{% endif %}"
-                                role="progressbar"
-                                style="width: {% if budget.progress > 100 %}100{% else %}{{ budget.progress }}{% endif %}%;"
-                                aria-valuenow="{{ budget.progress }}"
-                                aria-valuemin="0"
-                                aria-valuemax="100">
-                            </div>
+                            </span>
+                            <a href="{% url 'budget_update' budget.pk %}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
                         </div>
                     </div>
-
-                {% endfor %}
-            </div>
+                    <div class="progress" style="height: 18px; border-radius: 8px;">
+                        <div
+                            class="progress-bar
+                                {% if budget.progress >= 100 %}bg-danger
+                                {% elif budget.progress >= 75 %}bg-warning
+                                {% else %}bg-success{% endif %}"
+                            role="progressbar"
+                            style="width: {% if budget.progress > 100 %}100{% else %}{{ budget.progress }}{% endif %}%; border-radius: 8px;"
+                            aria-valuenow="{{ budget.progress }}"
+                            aria-valuemin="0"
+                            aria-valuemax="100">
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
         </div>
-
-    {% empty %}
-        <div class="card shadow mb-4">
-            <div class="card-body text-center text-muted">
-                No budgets yet. <a href="{% url 'budget_create' %}">Add your first budget</a>
-            </div>
+    </div>
+{% empty %}
+    <div class="card shadow mb-4">
+        <div class="card-body text-center py-5 text-gray-400">
+            <i class="fas fa-chart-pie fa-2x mb-3 d-block"></i>
+            <p class="mb-0">No budgets yet. <a href="{% url 'add_budget' %}">Add your first budget</a></p>
         </div>
-    {% endfor %}
-
-</div>
+    </div>
+{% endfor %}
 
 {% endblock %}

@@ -13,6 +13,14 @@
     <!-- CSS -->
     <link rel="stylesheet" href="{% static 'css/sb-admin-2.css' %}">
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
+    <style>
+      @media (min-width: 768px) {
+        .sidebar { width: 11rem !important; }
+        .sidebar .nav-item .nav-link { width: 11rem; }
+        body.sidebar-toggled .sidebar.toggled { width: 6.5rem !important; }
+        body.sidebar-toggled .sidebar.toggled .nav-item .nav-link { width: 6.5rem; }
+      }
+    </style>
 
 </head>
 
@@ -21,10 +29,10 @@
 <div id="wrapper">
 
     <!-- SIDEBAR -->
-    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion">
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
         <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{% url 'index' %}">
-            <div class="sidebar-brand-icon">
+            <div class="sidebar-brand-icon rotate-n-15">
                 <i class="fas fa-wallet"></i>
             </div>
             <div class="sidebar-brand-text mx-3">Expense Tracker</div>
@@ -32,62 +40,77 @@
 
         <hr class="sidebar-divider my-0">
 
-        <li class="nav-item">
+        <!-- Dashboard -->
+        <li class="nav-item {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
             <a class="nav-link" href="{% url 'index' %}">
-                <i class="fas fa-chart-line"></i>
+                <i class="fas fa-fw fa-tachometer-alt"></i>
                 <span>Dashboard</span>
             </a>
         </li>
 
         <hr class="sidebar-divider">
+        <div class="sidebar-heading">Finances</div>
 
         <!-- Accounts -->
-        <li class="nav-item">
+        <li class="nav-item {% if request.resolver_match.url_name == 'account' %}active{% endif %}">
             <a class="nav-link" href="{% url 'account' %}">
-                <i class="fas fa-wallet"></i>
+                <i class="fas fa-fw fa-university"></i>
                 <span>Accounts</span>
             </a>
         </li>
 
-        <!-- Categories -->
-        <li class="nav-item">
-            <a class="nav-link" href="{% url 'category' %}">
-                <i class="fas fa-tags"></i>
-                <span>Categories</span>
-            </a>
-        </li>
-
-        <!-- Goals -->
-        <li class="nav-item">
-            <a class="nav-link" href="{% url 'add_goal' %}">
-                <i class="fas fa-coins"></i>
-                <span>Goals</span>
-            </a>
-        </li>
-
         <!-- Transactions -->
-        <li class="nav-item">
+        <li class="nav-item {% if request.resolver_match.url_name == 'transactions' %}active{% endif %}">
             <a class="nav-link" href="{% url 'transactions' %}">
-                <i class="fas fa-exchange-alt"></i>
+                <i class="fas fa-fw fa-exchange-alt"></i>
                 <span>Transactions</span>
             </a>
         </li>
 
+        <!-- Budgets -->
+        <li class="nav-item {% if request.resolver_match.url_name == 'budget_list' %}active{% endif %}">
+            <a class="nav-link" href="{% url 'budget_list' %}">
+                <i class="fas fa-fw fa-chart-pie"></i>
+                <span>Budgets</span>
+            </a>
+        </li>
+
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Planning</div>
+
+        <!-- Goals -->
+        <li class="nav-item {% if request.resolver_match.url_name == 'add_goal' %}active{% endif %}">
+            <a class="nav-link" href="{% url 'add_goal' %}">
+                <i class="fas fa-fw fa-coins"></i>
+                <span>Goals</span>
+            </a>
+        </li>
+
         <!-- Rules -->
-        <li class="nav-item">
+        <li class="nav-item {% if request.resolver_match.url_name == 'add_rule' %}active{% endif %}">
             <a class="nav-link" href="{% url 'add_rule' %}">
-                <i class="fas fa-bullseye"></i>
+                <i class="fas fa-fw fa-sliders-h"></i>
                 <span>Rules</span>
             </a>
         </li>
 
-        <!-- Budgets -->
-        <li class="nav-item">
-            <a class="nav-link" href="{% url 'budget_list' %}">
-                <i class="fas fa-bullseye"></i>
-                <span>Budgets</span>
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Setup</div>
+
+        <!-- Categories -->
+        <li class="nav-item {% if request.resolver_match.url_name == 'category' %}active{% endif %}">
+            <a class="nav-link" href="{% url 'category' %}">
+                <i class="fas fa-fw fa-tags"></i>
+                <span>Categories</span>
             </a>
         </li>
+
+        <hr class="sidebar-divider d-none d-md-block">
+
+        <!-- Sidebar Toggle -->
+        <div class="text-center d-none d-md-inline">
+            <button class="rounded-circle border-0" id="sidebarToggle"></button>
+        </div>
 
     </ul>
     <!-- END SIDEBAR -->
@@ -99,21 +122,30 @@
             <!-- TOPBAR -->
             <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
 
-                <button class="btn btn-link d-md-none rounded-circle mr-3">
+                <button class="btn btn-link d-md-none rounded-circle mr-3" id="sidebarToggleTop">
                     <i class="fa fa-bars"></i>
                 </button>
 
                 <ul class="navbar-nav ml-auto">
 
                     <li class="nav-item dropdown no-arrow">
-                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
-                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" data-toggle="dropdown">
+                            <span class="mr-2 d-none d-lg-inline font-weight-bold text-primary">
                                 {{ request.user.username }}
                             </span>
+                            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4e73df,#224abe);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1rem;flex-shrink:0;">
+                                {{ request.user.username|first|upper }}
+                            </div>
                         </a>
 
-                        <div class="dropdown-menu dropdown-menu-right shadow">
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in">
+                            <div class="dropdown-header px-3 py-2">
+                                <small class="text-muted text-uppercase font-weight-bold">Zalogowany jako</small>
+                                <div class="font-weight-bold text-dark">{{ request.user.username }}</div>
+                            </div>
+                            <div class="dropdown-divider"></div>
                             <a class="dropdown-item" href="{% url 'logout' %}">
+                                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
                                 Logout
                             </a>
                         </div>
@@ -149,6 +181,7 @@
 <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
 <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
 <script src="{% static 'js/sb-admin-2.min.js' %}"></script>
+
 
 </body>
 </html>

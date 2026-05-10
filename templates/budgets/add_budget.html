@@ -1,79 +1,84 @@
 {% extends "base.html" %}
+{% block title %}Add Budget{% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
-    <div class="row justify-content-center">
-        <div class="col-lg-6">
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Budgets</h1>
+    <a href="{% url 'budget_list' %}" class="btn btn-secondary btn-sm">
+        <i class="fas fa-arrow-left mr-1"></i> Back
+    </a>
+</div>
 
-            <div class="card shadow mb-4">
-                <div class="card-header py-3">
-                    <h6 class="m-0 font-weight-bold text-primary">Create Budget</h6>
-                </div>
-
-                <div class="card-body">
-                    <form method="post">
-                        {% csrf_token %}
-
-                        <!-- Category -->
-                        <div class="form-group">
-                            <label for="{{ form.category.id_for_label }}" class="font-weight-bold">Category</label>
-                            <select name="{{ form.category.html_name }}" id="{{ form.category.id_for_label }}" class="form-control">
-                                {% for value, label in form.category.field.choices %}
-                                    <option value="{{ value }}" {% if form.category.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>
-                                        {{ label }}
-                                    </option>
-                                {% endfor %}
-                            </select>
-                            {% if form.category.errors %}
-                                <div class="text-danger small">{{ form.category.errors }}</div>
-                            {% endif %}
-                        </div>
-
-                        <!-- Amount -->
-                        <div class="form-group">
-                            <label for="{{ form.amount.id_for_label }}" class="font-weight-bold">Budget Limit (zł)</label>
-                            <input
-                                type="number"
-                                step="0.01"
-                                name="{{ form.amount.html_name }}"
-                                id="{{ form.amount.id_for_label }}"
-                                class="form-control {% if form.amount.errors %}is-invalid{% endif %}"
-                                value="{{ form.amount.value|default:'' }}"
-                                placeholder="0.00"
-                            >
-                            {% if form.amount.errors %}
-                                <div class="invalid-feedback">{{ form.amount.errors }}</div>
-                            {% endif %}
-                        </div>
-
-                        <!-- Period -->
-                        <div class="form-group">
-                            <label for="{{ form.period.id_for_label }}" class="font-weight-bold">Period</label>
-                            <input
-                                type="date"
-                                name="{{ form.period.html_name }}"
-                                id="{{ form.period.id_for_label }}"
-                                class="form-control {% if form.period.errors %}is-invalid{% endif %}"
-                                value="{{ form.period.value|default:'' }}"
-                            >
-                            <small class="text-muted">Select any day within the month you want to budget for</small>
-                            {% if form.period.errors %}
-                                <div class="invalid-feedback">{{ form.period.errors }}</div>
-                            {% endif %}
-                        </div>
-
-                        <hr>
-
-                        <div class="d-flex justify-content-between">
-                            <a href="{% url 'index' %}" class="btn btn-secondary">Cancel</a>
-                            <button type="submit" class="btn btn-primary">Create Budget</button>
-                        </div>
-
-                    </form>
-                </div>
+<div class="row">
+    <div class="col-lg-6 mx-auto">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="fas fa-chart-pie mr-1"></i> Create Budget
+                </h6>
             </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
 
+                    <div class="form-group">
+                        <label for="{{ form.category.id_for_label }}" class="text-xs text-uppercase text-gray-600 font-weight-bold mb-1">Category</label>
+                        <select name="{{ form.category.html_name }}" id="{{ form.category.id_for_label }}" class="form-control {% if form.category.errors %}is-invalid{% endif %}">
+                            {% for value, label in form.category.field.choices %}
+                                <option value="{{ value }}" {% if form.category.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        {% if form.category.errors %}
+                            <div class="invalid-feedback">{{ form.category.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.amount.id_for_label }}" class="text-xs text-uppercase text-gray-600 font-weight-bold mb-1">Budget Limit (zł)</label>
+                        <input
+                            type="number"
+                            step="0.01"
+                            name="{{ form.amount.html_name }}"
+                            id="{{ form.amount.id_for_label }}"
+                            class="form-control {% if form.amount.errors %}is-invalid{% endif %}"
+                            value="{{ form.amount.value|default:'' }}"
+                            placeholder="0.00"
+                        >
+                        {% if form.amount.errors %}
+                            <div class="invalid-feedback">{{ form.amount.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.period.id_for_label }}" class="text-xs text-uppercase text-gray-600 font-weight-bold mb-1">Period</label>
+                        <input
+                            type="date"
+                            name="{{ form.period.html_name }}"
+                            id="{{ form.period.id_for_label }}"
+                            class="form-control {% if form.period.errors %}is-invalid{% endif %}"
+                            value="{{ form.period.value|default:'' }}"
+                        >
+                        <small class="text-muted">Select any day within the month you want to budget for</small>
+                        {% if form.period.errors %}
+                            <div class="invalid-feedback">{{ form.period.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'budget_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left mr-1"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus mr-1"></i> Create Budget
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>

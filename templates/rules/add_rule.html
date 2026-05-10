@@ -1,63 +1,66 @@
 {% extends "base.html" %}
+{% block title %}Rules{% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
-    <div class="row justify-content-center">
-        <div class="col-lg-6">
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Rules</h1>
+</div>
 
-            <div class="card shadow mb-4">
-                <div class="card-header py-3">
-                    <h6 class="m-0 font-weight-bold text-primary">Add Rule</h6>
-                </div>
-
-                <div class="card-body">
-                    <form method="post">
-                        {% csrf_token %}
-
-                        <!-- Keyword -->
-                        <div class="form-group">
-                            <label for="{{ form.keyword.id_for_label }}" class="font-weight-bold">Keyword</label>
-                            <input
-                                type="text"
-                                name="{{ form.keyword.html_name }}"
-                                id="{{ form.keyword.id_for_label }}"
-                                class="form-control {% if form.keyword.errors %}is-invalid{% endif %}"
-                                value="{{ form.keyword.value|default:'' }}"
-                                placeholder="e.g. uber, blik, allegro"
-                            >
-                            <small class="text-muted">Enter a single keyword to match in transaction description</small>
-                            {% if form.keyword.errors %}
-                                <div class="invalid-feedback">{{ form.keyword.errors }}</div>
-                            {% endif %}
-                        </div>
-
-                        <!-- Category -->
-                        <div class="form-group">
-                            <label for="{{ form.category.id_for_label }}" class="font-weight-bold">Category</label>
-                            <select name="{{ form.category.html_name }}" id="{{ form.category.id_for_label }}" class="form-control">
-                                {% for value, label in form.category.field.choices %}
-                                    <option value="{{ value }}" {% if form.category.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>
-                                        {{ label }}
-                                    </option>
-                                {% endfor %}
-                            </select>
-                            {% if form.category.errors %}
-                                <div class="text-danger small">{{ form.category.errors }}</div>
-                            {% endif %}
-                        </div>
-
-                        <hr>
-
-                        <div class="d-flex justify-content-between">
-                            <a href="{% url 'index' %}" class="btn btn-secondary">Cancel</a>
-                            <button type="submit" class="btn btn-primary">Add Rule</button>
-                        </div>
-
-                    </form>
-                </div>
+<div class="row">
+    <div class="col-lg-6 mx-auto">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="fas fa-sliders-h mr-1"></i> Add Rule
+                </h6>
             </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
 
+                    <div class="form-group">
+                        <label for="{{ form.keyword.id_for_label }}" class="text-xs text-uppercase text-gray-600 font-weight-bold mb-1">Keyword</label>
+                        <input
+                            type="text"
+                            name="{{ form.keyword.html_name }}"
+                            id="{{ form.keyword.id_for_label }}"
+                            class="form-control {% if form.keyword.errors %}is-invalid{% endif %}"
+                            value="{{ form.keyword.value|default:'' }}"
+                            placeholder="e.g. uber, blik, allegro"
+                        >
+                        <small class="text-muted">Enter a single keyword to match in transaction description</small>
+                        {% if form.keyword.errors %}
+                            <div class="invalid-feedback">{{ form.keyword.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.category.id_for_label }}" class="text-xs text-uppercase text-gray-600 font-weight-bold mb-1">Category</label>
+                        <select name="{{ form.category.html_name }}" id="{{ form.category.id_for_label }}" class="form-control">
+                            {% for value, label in form.category.field.choices %}
+                                <option value="{{ value }}" {% if form.category.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        {% if form.category.errors %}
+                            <div class="text-danger small">{{ form.category.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'index' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left mr-1"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus mr-1"></i> Add Rule
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>
