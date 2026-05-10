@@ -86,6 +86,14 @@
             </a>
         </li>
 
+        <!-- Goal Contributions -->
+        <li class="nav-item {% if request.resolver_match.url_name == 'goal_contribution' %}active{% endif %}">
+            <a class="nav-link" href="{% url 'goal_contribution' %}">
+                <i class="fas fa-fw fa-plus-circle"></i>
+                <span>Contributions</span>
+            </a>
+        </li>
+
         <!-- Rules -->
         <li class="nav-item {% if request.resolver_match.url_name == 'add_rule' %}active{% endif %}">
             <a class="nav-link" href="{% url 'add_rule' %}">
