@@ -1,7 +1,10 @@
+from django.contrib.auth.models import User
+
 from rules.models import Rule
+from transactions.models import Transaction
 
 
-def categorize(transaction, user):
+def categorize(transaction: Transaction, user: User) -> None:
     rules = Rule.objects.filter(user=user)
 
     for rule in rules:

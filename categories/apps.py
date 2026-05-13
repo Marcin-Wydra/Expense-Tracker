@@ -5,5 +5,5 @@ class CategoriesConfig(AppConfig):
     name = "categories"
     default_auto_field = "django.db.models.BigAutoField"
 
-    def ready(self):
+    def ready(self) -> None:
         import categories.signals  # noqa: F401

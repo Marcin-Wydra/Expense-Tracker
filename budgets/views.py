@@ -21,7 +21,7 @@ class CreateBudget(LoginRequiredMixin, CreateView):
         form.instance.user = user
         return super().form_valid(form)
 
-    def get_form(self, form_class=None) -> BaseModelForm:
+    def get_form(self, form_class: BaseModelForm | None = None) -> BaseModelForm:
         form = super().get_form(form_class)
         form.fields["category"].queryset = Category.objects.filter(
             user=self.request.user
@@ -47,7 +47,7 @@ class UpdateBudget(LoginRequiredMixin, UpdateView):
     def get_queryset(self) -> QuerySet:
         return Budget.objects.filter(user=self.request.user)
 
-    def get_form(self, form_class=None) -> BaseModelForm:
+    def get_form(self, form_class: BaseModelForm | None = None) -> BaseModelForm:
         form = super().get_form(form_class)
         form.fields["category"].queryset = Category.objects.filter(
             user=self.request.user

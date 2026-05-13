@@ -32,7 +32,7 @@ class CreateGoalContribution(LoginRequiredMixin, CreateView):
         transaction.save()
         return validated_form
 
-    def get_form(self, form_class=None) -> BaseModelForm:
+    def get_form(self, form_class: BaseModelForm | None = None) -> BaseModelForm:
         form = super().get_form(form_class)
         form.fields["goal"].queryset = Goal.objects.filter(user=self.request.user)
         form.fields["account"].queryset = Account.objects.filter(user=self.request.user)

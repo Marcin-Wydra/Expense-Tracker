@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.utils import timezone
 from django.db.models import Sum
@@ -9,7 +11,7 @@ from transactions.models import Transaction
 class IndexView(LoginRequiredMixin, TemplateView):
     template_name = "dashboard/index.html"
 
-    def get_context_data(self, **kwargs):
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
         user = self.request.user
         now = timezone.now()

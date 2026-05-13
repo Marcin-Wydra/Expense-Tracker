@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import QuerySet
@@ -21,7 +23,7 @@ class CreateTransaction(LoginRequiredMixin, CreateView):
     template_name = "transactions/add_transaction.html"
     success_url = reverse_lazy("transactions")
 
-    def get_form(self, form_class=None) -> BaseModelForm:
+    def get_form(self, form_class: BaseModelForm | None = None) -> BaseModelForm:
         form = super().get_form(form_class)
         form.fields["category"].queryset = Category.objects.filter(
             user=self.request.user
@@ -76,7 +78,9 @@ class TransactionList(LoginRequiredMixin, ListView):
 
         return transactions
 
-    def get_context_data(self, *, object_list=None, **kwargs) -> dict:
+    def get_context_data(
+        self, *, object_list: Any = None, **kwargs: Any
+    ) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
         context["accounts"] = Account.objects.filter(user=self.request.user)
         return context
