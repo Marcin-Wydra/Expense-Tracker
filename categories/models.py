@@ -22,5 +22,5 @@ class Category(models.Model):
 
     keyword = models.JSONField(default=list)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
