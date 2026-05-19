@@ -1,5 +1,3 @@
-import hashlib
-
 from django.contrib.auth.models import User
 from django.db import models
 
@@ -42,15 +40,3 @@ class Transaction(models.Model):
     )
 
     import_hash = models.CharField(max_length=64, unique=True, blank=True, null=True)
-
-    def compute_hash(self) -> str:
-        raw = "|".join(
-            [
-                str(self.amount),
-                str(self.date),
-                str(self.user_id),
-                str(self.account_id),
-                self.description,
-            ]
-        )
-        return hashlib.sha256(raw.encode()).hexdigest()

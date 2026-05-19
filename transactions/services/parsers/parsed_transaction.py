@@ -1,3 +1,4 @@
+import hashlib
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
@@ -17,5 +18,15 @@ class ParsedTransaction:
     raw_fields: list = field(default_factory=list)
     hash_extra: str = ""
 
-    # def __hash__(self):
-    #     return hash((self.name, self.eid))
+    def compute_hash(self, user_id: int, account_id: int) -> str:
+        raw = "|".join(
+            [
+                str(self.amount),
+                str(self.date),
+                str(user_id),
+                str(account_id),
+                self.description,
+                str(self.balance),
+            ]
+        )
+        return hashlib.sha256(raw.encode()).hexdigest()
