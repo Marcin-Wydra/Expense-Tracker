@@ -98,17 +98,24 @@ def import_transactions(request: HttpRequest) -> HttpResponse:
             parser = SantanderParser()
             transactions = parser.parse_file(uploaded_file)
 
+            account = form.cleaned_data["account"]
             for t in transactions:
-                transaction = Transaction(
-                    date=t.date,
-                    amount=t.amount,
-                    description=t.description,
-                    user=request.user,
-                    account=form.cleaned_data["account"],
-                    category=None,
+                import_hash = t.compute_hash(
+                    user_id=request.user.id, account_id=account.id
                 )
-                transaction.save()
-                categorize(transaction, request.user)
+                transaction, created = Transaction.objects.get_or_create(
+                    import_hash=import_hash,
+                    defaults={
+                        "date": t.date,
+                        "amount": t.amount,
+                        "description": t.description,
+                        "user": request.user,
+                        "account": account,
+                        "category": None,
+                    },
+                )
+                if created:
+                    categorize(transaction, request.user)
 
             return redirect("transactions")
     else:
