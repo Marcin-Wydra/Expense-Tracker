@@ -8,8 +8,8 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ("budgets", "0001_initial"),
         ("categories", "0001_initial"),
+        ("budgets", "0001_initial"),
     ]
 
     operations = [
