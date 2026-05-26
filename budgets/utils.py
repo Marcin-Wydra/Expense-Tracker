@@ -1,0 +1,30 @@
+from budgets.models import Budget
+
+
+def rollover_budget(user, year, month):
+    if month == 12:
+        next_month = 1
+        next_year = year + 1
+    else:
+        next_month = month + 1
+        next_year = year
+
+    current_budgets = Budget.objects.filter(user=user, year=year, month=month)
+
+    created = 0
+    skipped = 0
+
+    for budget in current_budgets:
+        _, was_created = Budget.objects.get_or_create(
+            user=user,
+            year=next_year,
+            month=next_month,
+            category=budget.category,
+            defaults={"amount": budget.amount},
+        )
+        if was_created:
+            created += 1
+        else:
+            skipped += 1
+
+    return created, skipped
