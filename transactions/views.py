@@ -1,12 +1,12 @@
 from typing import Any
 
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import QuerySet
 from django.forms import BaseModelForm
 from django.http import HttpResponse, HttpRequest
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
+from django.views import View
 from django.views.generic import CreateView, ListView
 
 from rules.services.categorizer import categorize
@@ -86,9 +86,14 @@ class TransactionList(LoginRequiredMixin, ListView):
         return context
 
 
-@login_required
-def import_transactions(request: HttpRequest) -> HttpResponse:
-    if request.method == "POST":
+class ImportTransactions(LoginRequiredMixin, View):
+    def get(self, request: HttpRequest) -> HttpResponse:
+        form = CSVUploadForm()
+        form.fields["account"].queryset = Account.objects.filter(user=request.user)
+
+        return render(request, "transactions/add_csv.html", {"form": form})
+
+    def post(self, request: HttpRequest) -> HttpResponse:
         form = CSVUploadForm(request.POST, request.FILES)
         form.fields["account"].queryset = Account.objects.filter(user=request.user)
 
@@ -118,8 +123,5 @@ def import_transactions(request: HttpRequest) -> HttpResponse:
                     categorize(transaction, request.user)
 
             return redirect("transactions")
-    else:
-        form = CSVUploadForm()
-        form.fields["account"].queryset = Account.objects.filter(user=request.user)
 
-    return render(request, "transactions/add_csv.html", {"form": form})
+        return render(request, "transactions/add_csv.html", {"form": form})
