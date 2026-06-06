@@ -1,4 +1,7 @@
+import os
+import uuid
 from typing import Any
+from django.conf import settings
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import QuerySet
@@ -8,13 +11,12 @@ from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import CreateView, ListView
+from transactions.tasks import import_csv_task
 
-from rules.services.categorizer import categorize
 from accounts.models import Account
 from categories.models import Category
 from transactions.forms import TransactionForm, CSVUploadForm
 from transactions.models import Transaction
-from transactions.services.parsers.santander_parser import SantanderParser
 
 
 class CreateTransaction(LoginRequiredMixin, CreateView):
@@ -99,28 +101,16 @@ class ImportTransactions(LoginRequiredMixin, View):
 
         if form.is_valid():
             uploaded_file = form.cleaned_data["file"]
-
-            parser = SantanderParser()
-            transactions = parser.parse_file(uploaded_file)
-
             account = form.cleaned_data["account"]
-            for t in transactions:
-                import_hash = t.compute_hash(
-                    user_id=request.user.id, account_id=account.id
-                )
-                transaction, created = Transaction.objects.get_or_create(
-                    import_hash=import_hash,
-                    defaults={
-                        "date": t.date,
-                        "amount": t.amount,
-                        "description": t.description,
-                        "user": request.user,
-                        "account": account,
-                        "category": None,
-                    },
-                )
-                if created:
-                    categorize(transaction, request.user)
+
+            file_name = f"import_{uuid.uuid4()}.csv"
+            file_path = os.path.join(settings.MEDIA_ROOT, file_name)
+            os.makedirs(settings.MEDIA_ROOT, exist_ok=True)
+            with open(file_path, "wb") as f:
+                for chunk in uploaded_file.chunks():
+                    f.write(chunk)
+
+            import_csv_task.delay(file_path, account.id, request.user.id)
 
             return redirect("transactions")
 
