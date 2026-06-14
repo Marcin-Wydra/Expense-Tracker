@@ -5,13 +5,16 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "celery>=5.6.3",
     "django>=6.0.4",
     "django-debug-toolbar>=6.3.0",
     "django-environ>=0.13.0",
     "django-extensions>=4.1",
     "django-silk>=5.5.0",
+    "factory-boy>=3.3.3",
     "pre-commit>=4.5.1",
     "psycopg2-binary>=2.9.12",
+    "redis>=8.0.0",
     "ruff>=0.15.10",
 ]
 
