@@ -1,0 +1,59 @@
+from datetime import date
+from decimal import Decimal
+from django.test import TestCase
+
+from goalcontributions.factories import GoalContributionsFactory
+from goals.factories import GoalFactory
+from goals.models import Goal
+from ..models import GoalContribution
+from accounts.models import Account
+
+
+class GoalContributionTests(TestCase):
+    def test_create_goal_using_factory(self):
+        goalcontribution = GoalContributionsFactory.create()
+
+        self.assertIsInstance(goalcontribution, GoalContribution)
+        self.assertEqual(GoalContribution.objects.count(), 1)
+
+    def test_create_goal_contributions_batch_using_factory(self):
+        goalcontributions = GoalContributionsFactory.create_batch(10)
+
+        self.assertEqual(len(goalcontributions), 10)
+        self.assertEqual(GoalContribution.objects.count(), 10)
+
+    def test_contribution_has_goal(self):
+        goalcontribution = GoalContributionsFactory.create()
+
+        self.assertIsInstance(goalcontribution.goal, Goal)
+
+    def test_contribution_has_account(self):
+        goalcontribution = GoalContributionsFactory.create()
+
+        self.assertIsInstance(goalcontribution.account, Account)
+
+    def test_amount_is_decimal(self):
+        goalcontribution = GoalContributionsFactory.create()
+
+        self.assertIsInstance(goalcontribution.amount, Decimal)
+
+    def test_date_is_set(self):
+        goalcontribution = GoalContributionsFactory.create()
+
+        self.assertIsInstance(goalcontribution.date, date)
+
+    def test_str_representation_goalcontribution(self):
+        goal = GoalFactory.create(name="Goal")
+        goalcontribution = GoalContributionsFactory.create(
+            amount=Decimal("12,5"), goal=goal
+        )
+
+        self.assertEqual(str(goalcontribution), "12.5 zł -> Goal")
+
+    def test_deleting_goal_deletes_goalcontribution(self):
+        goal = GoalFactory.create()
+        GoalContributionsFactory.create(goal=goal)
+
+        goal.delete()
+
+        self.assertEqual(GoalContribution.objects.count(), 0)
