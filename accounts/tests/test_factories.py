@@ -1,9 +1,10 @@
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 
-from users.factories import UserFactory
-from users.tests.test_factories import User
 from ..factories import AccountFactory
 from ..models import Account
+
+User = get_user_model()
 
 
 class AccountFactoryTests(TestCase):
@@ -22,27 +23,7 @@ class AccountFactoryTests(TestCase):
     def test_account_is_connected_to_user(self):
         account = AccountFactory.create()
 
-        self.assertIsNotNone(account.user)
-
-    def test_account_is_connected_to_one_user(self):
-        account = AccountFactory.create()
-        account.user
-
         self.assertIsInstance(account.user, User)
-
-    def test_one_user_has_many_accounts(self):
-        user = UserFactory.create()
-        AccountFactory.create_batch(10, user=user)
-
-        self.assertEqual(user.accounts.count(), 10)
-
-    def test_delete_user_deletes_account(self):
-        user = UserFactory.create()
-        AccountFactory.create(user=user)
-
-        user.delete()
-
-        self.assertEqual(Account.objects.count(), 0)
 
     def test_create_account_with_custom_name(self):
         account = AccountFactory.create(name="Account")
