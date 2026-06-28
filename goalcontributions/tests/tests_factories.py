@@ -2,6 +2,7 @@ from datetime import date
 from decimal import Decimal
 from django.test import TestCase
 
+from accounts.factories import AccountFactory
 from goalcontributions.factories import GoalContributionsFactory
 from goals.factories import GoalFactory
 from goals.models import Goal
@@ -45,7 +46,7 @@ class GoalContributionTests(TestCase):
     def test_str_representation_goalcontribution(self):
         goal = GoalFactory.create(name="Goal")
         goalcontribution = GoalContributionsFactory.create(
-            amount=Decimal("12,5"), goal=goal
+            amount=Decimal("12.5"), goal=goal
         )
 
         self.assertEqual(str(goalcontribution), "12.5 zł -> Goal")
@@ -57,3 +58,27 @@ class GoalContributionTests(TestCase):
         goal.delete()
 
         self.assertEqual(GoalContribution.objects.count(), 0)
+
+    def test_deleting_account_sets_null(self):
+        account = AccountFactory.create()
+        contribution = GoalContributionsFactory.create(account=account)
+
+        account.delete()
+        self.assertIsNone(contribution.account)
+
+    def test_form_valid_with_all_fields(self):
+        goal = GoalFactory.create(name="Goal")
+        account = AccountFactory.create(name="Account")
+        goalcontribution = GoalContributionsFactory.create(amount=Decimal("12.5"), date=date.today(), goal=goal, account=account)
+
+        self.assertEqual(goalcontribution.amount, Decimal("12.5"))
+        self.assertEqual(goalcontribution.date, date.today())
+        self.assertEqual(goalcontribution.goal, goal)
+        self.assertEqual(goalcontribution.account, account)
+
+
+
+
+
+
+
