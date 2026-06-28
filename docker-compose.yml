@@ -33,4 +33,4 @@ services:
       - redis
       - db
 
-
+#flower beats
