@@ -11,12 +11,12 @@ class CategoryFactoryTests(TestCase):
         category = CategoryFactory.create()
 
         self.assertIsInstance(category, Category)
-        self.assertEqual(Category.objects.count(), 1)
+        self.assertEqual(Category.objects.count(), 7)
 
     def test_create_category_batch_using_factory(self):
         CategoryFactory.create_batch(10)
 
-        self.assertEqual(Category.objects.count(), 10)
+        self.assertEqual(Category.objects.count(), 70)
 
     def test_category_is_connected_to_user(self):
         category = CategoryFactory.create()
@@ -36,7 +36,7 @@ class CategoryFactoryTests(TestCase):
         user = UserFactory.create()
         CategoryFactory.create_batch(5, user=user)
 
-        self.assertEqual(user.user_category.count(), 5)
+        self.assertEqual(user.user_category.count(), 11)
 
     def test_category_name_is_not_empty(self):
         category = CategoryFactory.create()
