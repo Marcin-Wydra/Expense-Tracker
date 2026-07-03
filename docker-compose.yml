@@ -5,11 +5,14 @@ services:
       - "8000:8000"
     volumes:
       - .:/app
+      - venv:/app/.venv
     depends_on:
       db:
         condition: service_healthy
 
   db:
+    ports:
+      - "5433:5432"
     image: postgres:18.4
     environment:
       POSTGRES_USER: user
@@ -33,4 +36,27 @@ services:
       - redis
       - db
 
+  celery-beat:
+    build: .
+    command: celery -A core beat --loglevel=info
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+      - db
+
+  flower:
+    build: .
+    command: celery -A core flower
+    ports:
+      - "5555:5555"
+    depends_on:
+      - redis
+      - celery
+      - celery-beat
+
 #flower beats
+
+
+volumes:
+  venv:
