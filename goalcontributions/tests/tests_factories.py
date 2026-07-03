@@ -64,21 +64,17 @@ class GoalContributionTests(TestCase):
         contribution = GoalContributionsFactory.create(account=account)
 
         account.delete()
+        contribution.refresh_from_db()
         self.assertIsNone(contribution.account)
 
     def test_form_valid_with_all_fields(self):
         goal = GoalFactory.create(name="Goal")
         account = AccountFactory.create(name="Account")
-        goalcontribution = GoalContributionsFactory.create(amount=Decimal("12.5"), date=date.today(), goal=goal, account=account)
+        goalcontribution = GoalContributionsFactory.create(
+            amount=Decimal("12.5"), date=date.today(), goal=goal, account=account
+        )
 
         self.assertEqual(goalcontribution.amount, Decimal("12.5"))
         self.assertEqual(goalcontribution.date, date.today())
         self.assertEqual(goalcontribution.goal, goal)
         self.assertEqual(goalcontribution.account, account)
-
-
-
-
-
-
-
