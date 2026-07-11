@@ -12,6 +12,7 @@ dependencies = [
     "django-extensions>=4.1",
     "django-silk>=5.5.0",
     "factory-boy>=3.3.3",
+    "flower>=2.0.1",
     "pre-commit>=4.5.1",
     "psycopg2-binary>=2.9.12",
     "redis>=8.0.0",

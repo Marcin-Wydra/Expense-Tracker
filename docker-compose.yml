@@ -29,25 +29,27 @@ services:
 
   celery:
     build: .
-    command: celery -A core worker --loglevel=info
+    command: uv run celery -A core worker --loglevel=info
     volumes:
       - .:/app
+      - venv:/app/.venv
     depends_on:
       - redis
       - db
 
   celery-beat:
     build: .
-    command: celery -A core beat --loglevel=info
+    command: uv run celery -A core beat --loglevel=info
     volumes:
       - .:/app
+      - venv:/app/.venv
     depends_on:
       - redis
       - db
 
   flower:
     build: .
-    command: celery -A core flower
+    command: uv run celery -A core flower
     ports:
       - "5555:5555"
     depends_on:
