@@ -32,15 +32,13 @@ class Budget(models.Model):
         unique_together = ("user", "year", "month", "category")
 
     def spent(self) -> Decimal | int:
-        return abs(
-            Transaction.objects.filter(
-                category=self.category,
-                date__year=self.year,
-                date__month=self.month,
-                user=self.user,
-            ).aggregate(total=Sum("amount"))["total"]
-            or 0
-        )
+        total: Decimal | None = Transaction.objects.filter(
+            category=self.category,
+            date__year=self.year,
+            date__month=self.month,
+            user=self.user,
+        ).aggregate(total=Sum("amount"))["total"]
+        return abs(total or Decimal(0))
 
     def progress(self) -> int:
         if self.amount == 0:

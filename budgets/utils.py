@@ -1,7 +1,9 @@
+from django.contrib.auth.models import User
+
 from budgets.models import Budget
 
 
-def rollover_budget(user, year, month):
+def rollover_budget(user: User, year: int, month: int) -> tuple[int, int]:
     if month == 12:
         next_month = 1
         next_year = year + 1

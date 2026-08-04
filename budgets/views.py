@@ -1,9 +1,10 @@
 from datetime import date
+from typing import Any
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import QuerySet
 from django.forms import BaseModelForm
-from django.http import HttpResponse, JsonResponse
+from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import CreateView, ListView, UpdateView
@@ -38,7 +39,7 @@ class BudgetList(LoginRequiredMixin, ListView):
     template_name = "budgets/budget_list.html"
     context_object_name = "budgets"
 
-    def _get_period(self):
+    def _get_period(self) -> tuple[int, int]:
         today = date.today()
         try:
             month = int(self.request.GET["month"])
@@ -53,8 +54,8 @@ class BudgetList(LoginRequiredMixin, ListView):
         month, year = self._get_period()
         return Budget.objects.filter(user=self.request.user, month=month, year=year)
 
-    def get_context_data(self, **kwargs):
-        ctx = super().get_context_data(**kwargs)
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        ctx: dict[str, Any] = super().get_context_data(**kwargs)
         month, year = self._get_period()
 
         if month == 1:
@@ -93,7 +94,7 @@ class UpdateBudget(LoginRequiredMixin, UpdateView):
 
 
 class RollBudget(LoginRequiredMixin, View):
-    def post(self, request):
+    def post(self, request: HttpRequest) -> JsonResponse:
         import json
 
         try:

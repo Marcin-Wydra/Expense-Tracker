@@ -22,7 +22,7 @@ class CreateCategory(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
-        context = super().get_context_data(**kwargs)
+        context: dict[str, Any] = super().get_context_data(**kwargs)
         context["categories"] = Category.objects.filter(user=self.request.user)
         return context
 
