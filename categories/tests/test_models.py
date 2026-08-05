@@ -1,4 +1,3 @@
-from django.contrib.auth.models import User
 from django.test import TestCase
 
 from categories.factories import CategoryFactory
@@ -16,13 +15,13 @@ class TestCategoriesModel(TestCase):
         self.assertEqual(Category.objects.count(), 0)
 
     def test_str_returns_name(self):
-        category = CategoryFactory.create(name='food')
+        category = CategoryFactory.create(name="food")
 
-        self.assertEqual(str(category), 'food')
+        self.assertEqual(str(category), "food")
 
     def test_category_type_choices(self):
-        category1 = CategoryFactory.create(type='INCOME')
-        category2 = CategoryFactory.create(type='EXPENSE')
+        category1 = CategoryFactory.create(type="INCOME")
+        category2 = CategoryFactory.create(type="EXPENSE")
 
         category1.full_clean()
         category2.full_clean()
@@ -36,11 +35,6 @@ class TestCategoriesModel(TestCase):
         self.assertEqual(category.keyword, [])
 
     def test_keyword_stores_list_of_strings(self):
-        category = CategoryFactory.create(keyword=['transfer', 'payment'])
+        category = CategoryFactory.create(keyword=["transfer", "payment"])
         category.refresh_from_db()
-        self.assertEqual(category.keyword, ['transfer', 'payment'])
-
-
-
-
-
+        self.assertEqual(category.keyword, ["transfer", "payment"])
