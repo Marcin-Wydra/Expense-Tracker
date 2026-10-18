@@ -27,7 +27,6 @@ class Budget(models.Model):
         validators=[MinValueValidator(1), MaxValueValidator(12)], null=True
     )
     year = models.IntegerField(null=True)
-    notified = models.BooleanField
     warning_notified = models.BooleanField(default=False)
     exceeded_notified = models.BooleanField(default=False)
 
