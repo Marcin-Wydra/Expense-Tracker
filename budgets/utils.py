@@ -1,5 +1,5 @@
 from django.contrib.auth.models import User
-
+from datetime import date
 from budgets.models import Budget
 
 
@@ -30,3 +30,12 @@ def rollover_budget(user: User, year: int, month: int) -> tuple[int, int]:
             skipped += 1
 
     return created, skipped
+
+
+def get_month_range(year, month):
+    beginning_of_month = date(year, month, 1)
+    if month == 12:
+        end_of_month = date(year + 1, 1, 1)
+    else:
+        end_of_month = date(year, month + 1, 1)
+    return (beginning_of_month, end_of_month)
