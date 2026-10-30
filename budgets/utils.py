@@ -39,3 +39,13 @@ def get_month_range(year, month):
     else:
         end_of_month = date(year, month + 1, 1)
     return (beginning_of_month, end_of_month)
+
+
+def get_previous_month(today: date) -> tuple[int, int]:
+    if today.month == 1:
+        month = 12
+        year = today.year - 1
+    else:
+        month = today.month - 1
+        year = today.year
+    return (year, month)
