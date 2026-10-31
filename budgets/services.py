@@ -1,7 +1,13 @@
-from django.core.mail import send_mail
-from django.db.models import Q
+import logging
 
+from django.core.mail import send_mail
+from django.db.models import Q, Sum
+from django.contrib.auth.models import User
 from budgets.models import Budget
+from budgets.utils import get_month_range
+from transactions.models import Transaction
+
+logger = logging.getLogger(__name__)
 
 
 def check_budget_alerts(user_id, year, month, category_id):
@@ -41,3 +47,62 @@ def check_budget_alerts(user_id, year, month, category_id):
                     from_email=None,
                     recipient_list=[budget.user.email],
                 )
+
+
+def create_report_data(user_id, year, month):
+    start, end = get_month_range(year, month)
+    spendings_per_category = list(
+        Transaction.objects.filter(
+            user_id=user_id, date__gte=start, date__lt=end, amount__lt=0
+        )
+        .values("category_id", "category__name")
+        .annotate(total=Sum("amount"))
+        .order_by("total")
+    )
+
+    if not spendings_per_category:
+        return None
+
+    total_spent = 0
+
+    for row in spendings_per_category:
+        total_spent += row["total"]
+    total_spent = abs(total_spent)
+    return {
+        "total_spent": total_spent,
+        "top_categories": get_top_categories(spendings_per_category, total_spent),
+    }
+
+
+def get_top_categories(spendings_per_category, total_spent):
+    top_categories = []
+
+    for row in spendings_per_category[:3]:
+        name = row["category__name"] or "Bez kategorii"
+        amount = abs(row["total"])
+        share = round(amount / total_spent * 100)
+        top_categories.append({"name": name, "amount": amount, "share": share})
+
+    return top_categories
+
+
+def send_monthly_reports(year=None, month=None):
+    for user in User.objects.exclude(email=""):
+        try:
+            data = create_report_data(user.id, year, month)
+            if data is None:
+                continue
+            lines = []
+            for i, cat in enumerate(data["top_categories"], start=1):
+                lines.append(
+                    f"{i}. {cat['name']}: {cat['amount']} zł ({cat['share']}%)"
+                )
+            send_mail(
+                subject=f"Podsumowanie {month}.{year}",
+                message=f"Wydatki łącznie: {data['total_spent']} zł.\n\nTop wydatki:\n"
+                + "\n".join(lines),
+                from_email=None,
+                recipient_list=[user.email],
+            )
+        except Exception:
+            logger.exception("Nie udało się wysłać raportu dla użytkownika ", user.id)
