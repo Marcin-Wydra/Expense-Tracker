@@ -1,13 +1,17 @@
 import logging
 
-from django.core.mail import send_mail
+from django.core.mail import send_mail, get_connection
 from django.db.models import Q, Sum
-from django.contrib.auth.models import User
 from budgets.models import Budget
 from budgets.utils import get_month_range
 from transactions.models import Transaction
+from django.contrib.auth import get_user_model
+from utils import get_previous_month
+from datetime import date
 
 logger = logging.getLogger(__name__)
+
+User = get_user_model()
 
 
 def check_budget_alerts(user_id, year, month, category_id):
@@ -86,23 +90,46 @@ def get_top_categories(spendings_per_category, total_spent):
     return top_categories
 
 
+def _build_report_data(data):
+    lines = []
+    for i, cat in enumerate(data["top_categories"], start=1):
+        lines.append(f"{i}. {cat['name']}: {cat['amount']} zł ({cat['share']}%)")
+    return f"Wydatki łącznie: {data['total_spent']} zł.\n\nTop wydatki:\n" + "\n".join(
+        lines
+    )
+
+
 def send_monthly_reports(year=None, month=None):
-    for user in User.objects.exclude(email=""):
-        try:
-            data = create_report_data(user.id, year, month)
-            if data is None:
-                continue
-            lines = []
-            for i, cat in enumerate(data["top_categories"], start=1):
-                lines.append(
-                    f"{i}. {cat['name']}: {cat['amount']} zł ({cat['share']}%)"
+    if year is None or month is None:
+        year, month = get_previous_month(today=date.today())
+    users = User.objects.filter(is_active=True).exclude(email="")
+    sent, failed = 0, 0
+
+    with get_connection() as connection:
+        for user in users.iterator():
+            try:
+                data = create_report_data(user.id, year, month)
+                if data is None:
+                    continue
+                lines = []
+                for i, cat in enumerate(data["top_categories"], start=1):
+                    lines.append(
+                        f"{i}. {cat['name']}: {cat['amount']} zł ({cat['share']}%)"
+                    )
+                send_mail(
+                    subject=f"Podsumowanie {month}.{year}",
+                    message=f"Wydatki łącznie: {data['total_spent']} zł.\n\nTop wydatki:\n"
+                    + "\n".join(lines),
+                    from_email=None,
+                    recipient_list=[user.email],
+                    connection=connection,
                 )
-            send_mail(
-                subject=f"Podsumowanie {month}.{year}",
-                message=f"Wydatki łącznie: {data['total_spent']} zł.\n\nTop wydatki:\n"
-                + "\n".join(lines),
-                from_email=None,
-                recipient_list=[user.email],
-            )
-        except Exception:
-            logger.exception("Nie udało się wysłać raportu dla użytkownika ", user.id)
+                sent += 1
+            except Exception:
+                failed += 1
+                logger.exception(
+                    "Nie udało się wysłać raportu dla użytkownika %s", user.id
+                )
+
+    logger.info(f"Report miesięczne wysłano {sent}, błędy {failed}")
+    return sent, failed
