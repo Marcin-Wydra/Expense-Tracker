@@ -8,7 +8,7 @@ from transactions.services.parsers import SantanderParser
 
 
 @shared_task
-def import_csv_task(file_path: str, account_id: int, user_id: int):
+def import_csv_task(file_path: str, account_id: int, user_id: int) -> None:
     User = get_user_model()
 
     user = User.objects.get(id=user_id)
