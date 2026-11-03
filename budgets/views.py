@@ -109,11 +109,3 @@ class RollBudget(LoginRequiredMixin, View):
 
         created, skipped = rollover_budget(user=request.user, year=year, month=month)
         return JsonResponse({"created": created, "skipped": skipped})
-
-
-# View
-# pobranie current period
-# pobirasz sobie budzet z miesiaca wczesniej current_period - 1
-# przechodzisz przez wszsytkie
-# tworzysz kopie z current_period
-# objects.update_or_create(...)

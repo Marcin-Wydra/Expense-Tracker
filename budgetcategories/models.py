@@ -3,7 +3,6 @@ from categories.models import Category
 from budgets.models import Budget
 
 
-# Create your models here.
 class BudgetCategory(models.Model):
     limit_amount = models.FloatField()
     budget = models.ForeignKey(

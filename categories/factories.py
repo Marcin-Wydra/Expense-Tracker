@@ -32,15 +32,3 @@ class CategoryFactory(DjangoModelFactory):
             name=factory.Sequence(lambda n: f"Expense Category {n}"),
         )
         global_category = factory.Trait(user=None)
-
-
-# user = UserFactory()
-# CategoryFactory(user=user)
-
-# CategoryFactory()
-# CategoryFactory.create()
-# CategoryFactory.create_batch(5)
-
-# CategoryFactory(type=Category.CategoryType.INCOME)
-# CategoryFactory(income=True)
-# CategoryFactory(expense=True)
