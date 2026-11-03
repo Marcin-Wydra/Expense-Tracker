@@ -10,6 +10,6 @@ class RuleForm(forms.ModelForm):
         model = Rule
         fields = ["keyword", "category"]
 
-    def clean_keyword(self):
+    def clean_keyword(self) -> list[str]:
         value = self.cleaned_data["keyword"]
         return [kw.strip() for kw in value.split(",") if kw.strip()]

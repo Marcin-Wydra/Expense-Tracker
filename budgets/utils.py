@@ -32,7 +32,7 @@ def rollover_budget(user: User, year: int, month: int) -> tuple[int, int]:
     return created, skipped
 
 
-def get_month_range(year, month):
+def get_month_range(year: int, month: int) -> tuple[date, date]:
     beginning_of_month = date(year, month, 1)
     if month == 12:
         end_of_month = date(year + 1, 1, 1)

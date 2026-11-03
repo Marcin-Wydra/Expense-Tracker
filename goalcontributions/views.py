@@ -1,4 +1,3 @@
-# from django.shortcuts import render
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.forms import BaseModelForm
 from django.http import HttpResponse

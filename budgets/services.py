@@ -8,13 +8,17 @@ from transactions.models import Transaction
 from django.contrib.auth import get_user_model
 from utils import get_previous_month
 from datetime import date
+from typing import Any
+from decimal import Decimal
 
 logger = logging.getLogger(__name__)
 
 User = get_user_model()
 
 
-def check_budget_alerts(user_id, year, month, category_id):
+def check_budget_alerts(
+    user_id: int, year: int, month: int, category_id: int | None
+) -> None:
     budgets = (
         Budget.objects.filter(month=month, year=year, user_id=user_id)
         .filter(Q(exceeded_notified=False) | Q(warning_notified=False))
@@ -53,7 +57,7 @@ def check_budget_alerts(user_id, year, month, category_id):
                 )
 
 
-def create_report_data(user_id, year, month):
+def create_report_data(user_id: int, year: int, month: int) -> None | dict[str, Any]:
     start, end = get_month_range(year, month)
     spendings_per_category = list(
         Transaction.objects.filter(
@@ -78,7 +82,9 @@ def create_report_data(user_id, year, month):
     }
 
 
-def get_top_categories(spendings_per_category, total_spent):
+def get_top_categories(
+    spendings_per_category: list[dict[str, Any]], total_spent: Decimal
+) -> list[dict[str, Any]]:
     top_categories = []
 
     for row in spendings_per_category[:3]:
@@ -90,7 +96,7 @@ def get_top_categories(spendings_per_category, total_spent):
     return top_categories
 
 
-def _build_report_data(data):
+def _build_report_data(data: dict[str, Any]) -> str:
     lines = []
     for i, cat in enumerate(data["top_categories"], start=1):
         lines.append(f"{i}. {cat['name']}: {cat['amount']} zł ({cat['share']}%)")
@@ -99,7 +105,9 @@ def _build_report_data(data):
     )
 
 
-def send_monthly_reports(year=None, month=None):
+def send_monthly_reports(
+    year: int | None = None, month: int | None = None
+) -> tuple[int, int]:
     if year is None or month is None:
         year, month = get_previous_month(today=date.today())
     users = User.objects.filter(is_active=True).exclude(email="")
