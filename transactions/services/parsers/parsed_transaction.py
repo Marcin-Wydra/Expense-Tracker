@@ -1,16 +1,16 @@
 import hashlib
 from dataclasses import dataclass, field
-from datetime import date
+import datetime
 from decimal import Decimal
 
 
 @dataclass
 class ParsedTransaction:
-    date: date
+    date: datetime.date
     amount: Decimal
     description: str
 
-    value_date: date
+    value_date: datetime.date
     balance: Decimal
     currency: str = "PLN"
 

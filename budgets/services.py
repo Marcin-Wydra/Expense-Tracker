@@ -6,7 +6,7 @@ from budgets.models import Budget
 from budgets.utils import get_month_range
 from transactions.models import Transaction
 from django.contrib.auth import get_user_model
-from utils import get_previous_month
+from budgets.utils import get_previous_month
 from datetime import date
 from typing import Any
 from decimal import Decimal
@@ -71,7 +71,7 @@ def create_report_data(user_id: int, year: int, month: int) -> None | dict[str, 
     if not spendings_per_category:
         return None
 
-    total_spent = 0
+    total_spent = Decimal(0)
 
     for row in spendings_per_category:
         total_spent += row["total"]

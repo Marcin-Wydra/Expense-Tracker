@@ -48,7 +48,9 @@ class TransactionList(LoginRequiredMixin, ListView):
     context_object_name = "transactions"
 
     def get_queryset(self) -> QuerySet:
-        transactions = Transaction.objects.select_related('account', 'category').filter(user=self.request.user)
+        transactions = Transaction.objects.select_related("account", "category").filter(
+            user=self.request.user
+        )
 
         account = self.request.GET.get("account")
 
@@ -83,7 +85,7 @@ class TransactionList(LoginRequiredMixin, ListView):
     def get_context_data(
         self, *, object_list: Any = None, **kwargs: Any
     ) -> dict[str, Any]:
-        context = super().get_context_data(**kwargs)
+        context: dict[str, Any] = super().get_context_data(**kwargs)
         context["accounts"] = Account.objects.filter(user=self.request.user)
         return context
 

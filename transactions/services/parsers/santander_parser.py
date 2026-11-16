@@ -1,24 +1,25 @@
 import os
 from datetime import datetime
 from decimal import Decimal
+from pathlib import Path
+from typing import BinaryIO
 
 from transactions.services.parsers.base_parser import BaseParser
 from transactions.services.parsers.parsed_transaction import ParsedTransaction
 
 
 class SantanderParser(BaseParser):
-    def parse_file(self, file) -> list[ParsedTransaction]:
+    def parse_file(self, file: str | Path | BinaryIO) -> list[ParsedTransaction]:
         results: list[ParsedTransaction] = []
 
-        if isinstance(file, (str, bytes, os.PathLike)):
-            f = open(file, encoding="utf-8-sig", newline="")
-            content = f.read()
-            f.close()
+        if isinstance(file, (str, os.PathLike)):
+            with open(file, encoding="utf-8-sig", newline="") as f:
+                content = f.read()
         else:
-            raw = file.read()
-            content = raw.decode("utf-8-sig")
-        content = content.splitlines()[1:]
-        for line in content:
+            content = file.read().decode("utf-8-sig")
+
+        lines = content.splitlines()[1:]
+        for line in lines:
             line = line.strip()
             if not line:
                 continue

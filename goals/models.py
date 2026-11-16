@@ -15,7 +15,7 @@ class Goal(models.Model):
     )
 
     def __str__(self) -> str:
-        return self.name
+        return str(self.name)
 
     def current_amount(self) -> Decimal | int:
         return self.contributions.aggregate(total=Sum("amount"))["total"] or 0
