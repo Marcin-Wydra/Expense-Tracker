@@ -36,7 +36,7 @@ jobs:
         run: mypy .
 
       - name: Run Bandit
-        run: bandit -r .
+        run: bandit -r . -c pyproject.toml
 
       - name: Check dependencies security
         run: safety scan
