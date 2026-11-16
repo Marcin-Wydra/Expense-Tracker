@@ -4,7 +4,7 @@ from users.forms import LoginForm, RegisterForm
 
 
 class TestRegisterForm(TestCase):
-    def test_form_valid_data(self):
+    def test_form_valid_data(self) -> None:
         form = RegisterForm(
             data={
                 "username": "newuser",
@@ -17,7 +17,7 @@ class TestRegisterForm(TestCase):
 
         self.assertTrue(form.is_valid())
 
-    def test_form_password_mismatch_invalid(self):
+    def test_form_password_mismatch_invalid(self) -> None:
         form = RegisterForm(
             data={
                 "username": "newuser",
@@ -30,7 +30,7 @@ class TestRegisterForm(TestCase):
 
         self.assertFalse(form.is_valid())
 
-    def test_form_missing_email_invalid(self):
+    def test_form_missing_email_invalid(self) -> None:
         form = RegisterForm(
             data={
                 "username": "newuser",
@@ -45,17 +45,17 @@ class TestRegisterForm(TestCase):
 
 
 class TestLoginForm(TestCase):
-    def test_form_valid_data(self):
+    def test_form_valid_data(self) -> None:
         form = LoginForm(data={"email": "user@example.com", "password": "password123"})
 
         self.assertTrue(form.is_valid())
 
-    def test_form_missing_email_invalid(self):
+    def test_form_missing_email_invalid(self) -> None:
         form = LoginForm(data={"email": "", "password": "password123"})
 
         self.assertFalse(form.is_valid())
 
-    def test_form_missing_password_invalid(self):
+    def test_form_missing_password_invalid(self) -> None:
         form = LoginForm(data={"email": "user@example.com", "password": ""})
 
         self.assertFalse(form.is_valid())

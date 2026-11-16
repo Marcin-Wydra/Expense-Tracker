@@ -8,7 +8,7 @@ from transactions.forms import CSVUploadForm, TransactionForm
 
 
 class TestTransactionForm(TestCase):
-    def test_form_valid_data(self):
+    def test_form_valid_data(self) -> None:
         category = CategoryFactory.create()
         account = AccountFactory.create()
 
@@ -24,7 +24,7 @@ class TestTransactionForm(TestCase):
 
         self.assertTrue(form.is_valid())
 
-    def test_form_missing_amount_invalid(self):
+    def test_form_missing_amount_invalid(self) -> None:
         category = CategoryFactory.create()
         account = AccountFactory.create()
 
@@ -39,7 +39,7 @@ class TestTransactionForm(TestCase):
 
         self.assertFalse(form.is_valid())
 
-    def test_form_missing_account_invalid(self):
+    def test_form_missing_account_invalid(self) -> None:
         category = CategoryFactory.create()
 
         form = TransactionForm(
@@ -54,7 +54,7 @@ class TestTransactionForm(TestCase):
 
 
 class TestCSVUploadForm(TestCase):
-    def test_form_requires_file_and_account(self):
+    def test_form_requires_file_and_account(self) -> None:
         form = CSVUploadForm(data={})
 
         self.assertFalse(form.is_valid())

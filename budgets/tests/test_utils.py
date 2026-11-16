@@ -7,7 +7,7 @@ from users.factories import UserFactory
 
 
 class TestRolloverBudget(TestCase):
-    def test_rollover_creates_budgets_for_january_when_month_is_december(self):
+    def test_rollover_creates_budgets_for_january_when_month_is_december(self) -> None:
         user = UserFactory.create()
         BudgetFactory.create(user=user, month=12, year=2024)
 
@@ -16,7 +16,7 @@ class TestRolloverBudget(TestCase):
         self.assertEqual(created, 1)
         self.assertTrue(Budget.objects.filter(user=user, month=1, year=2025).exists())
 
-    def test_rollover_skips_existing_budget_and_returns_correct_counts(self):
+    def test_rollover_skips_existing_budget_and_returns_correct_counts(self) -> None:
         user = UserFactory.create()
         budget = BudgetFactory.create(user=user, month=6, year=2025)
         BudgetFactory.create(user=user, month=7, year=2025, category=budget.category)

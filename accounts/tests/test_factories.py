@@ -8,29 +8,29 @@ User = get_user_model()
 
 
 class AccountFactoryTests(TestCase):
-    def test_creates_account_in_database(self):
+    def test_creates_account_in_database(self) -> None:
         account = AccountFactory.create()
 
         self.assertIsInstance(account, Account)
         self.assertEqual(Account.objects.count(), 1)
 
-    def test_create_account_batch_using_factory(self):
+    def test_create_account_batch_using_factory(self) -> None:
         account = AccountFactory.create_batch(10)
 
         self.assertEqual(len(account), 10)
         self.assertEqual(Account.objects.count(), 10)
 
-    def test_account_is_connected_to_user(self):
+    def test_account_is_connected_to_user(self) -> None:
         account = AccountFactory.create()
 
         self.assertIsInstance(account.user, User)
 
-    def test_create_account_with_custom_name(self):
+    def test_create_account_with_custom_name(self) -> None:
         account = AccountFactory.create(name="Account")
 
         self.assertEqual(account.name, "Account")
 
-    def test_account_name_is_not_empty(self):
+    def test_account_name_is_not_empty(self) -> None:
         account = AccountFactory.create()
 
         self.assertIsNotNone(account.name)

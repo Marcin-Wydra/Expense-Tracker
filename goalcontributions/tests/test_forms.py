@@ -8,7 +8,7 @@ from goalcontributions.forms import GoalContributionsForm
 
 
 class TestGoalContributionsForm(TestCase):
-    def test_form_valid_data(self):
+    def test_form_valid_data(self) -> None:
         goal = GoalFactory.create()
         account = AccountFactory.create()
 
@@ -23,7 +23,7 @@ class TestGoalContributionsForm(TestCase):
 
         self.assertTrue(form.is_valid())
 
-    def test_form_missing_amount_invalid(self):
+    def test_form_missing_amount_invalid(self) -> None:
         goal = GoalFactory.create()
 
         form = GoalContributionsForm(
@@ -32,12 +32,12 @@ class TestGoalContributionsForm(TestCase):
 
         self.assertFalse(form.is_valid())
 
-    def test_form_missing_goal_invalid(self):
+    def test_form_missing_goal_invalid(self) -> None:
         form = GoalContributionsForm(data={"amount": "50", "date": date.today()})
 
         self.assertFalse(form.is_valid())
 
-    def test_form_account_is_optional(self):
+    def test_form_account_is_optional(self) -> None:
         goal = GoalFactory.create()
 
         form = GoalContributionsForm(

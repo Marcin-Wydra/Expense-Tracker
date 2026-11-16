@@ -11,13 +11,13 @@ from users.factories import UserFactory
 
 
 class TestCreateGoalContributionView(TestCase):
-    def test_create_contribution_requires_login(self):
+    def test_create_contribution_requires_login(self) -> None:
         response = self.client.get(reverse("goal_contribution"))
 
         self.assertEqual(response.status_code, 302)
         self.assertIn("/login/", response.url)
 
-    def test_create_contribution_also_creates_matching_transaction(self):
+    def test_create_contribution_also_creates_matching_transaction(self) -> None:
         user = UserFactory.create()
         goal = GoalFactory.create(user=user)
         account = AccountFactory.create(user=user)
@@ -39,7 +39,7 @@ class TestCreateGoalContributionView(TestCase):
         self.assertEqual(transaction.account, account)
         self.assertEqual(transaction.category.name, "Goal Contribution")
 
-    def test_create_contribution_goal_and_account_limited_to_current_user(self):
+    def test_create_contribution_goal_and_account_limited_to_current_user(self) -> None:
         user1 = UserFactory.create()
         user2 = UserFactory.create()
         GoalFactory.create(user=user1)

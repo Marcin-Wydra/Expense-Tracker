@@ -8,7 +8,7 @@ from users.factories import UserFactory
 
 
 class CategorizerRulesTest(TestCase):
-    def test_categorizes_transaction_when_keyword_matches(self):
+    def test_categorizes_transaction_when_keyword_matches(self) -> None:
         user = UserFactory.create()
         category = CategoryFactory.create(user=user)
         RulesFactory.create(keyword=["Biedronka"], user=user, category=category)
@@ -21,7 +21,7 @@ class CategorizerRulesTest(TestCase):
 
         self.assertEqual(transaction.category, category)
 
-    def test_matches_if_any_keyword_in_list_matches(self):
+    def test_matches_if_any_keyword_in_list_matches(self) -> None:
         user = UserFactory.create()
         category = CategoryFactory.create(user=user, name="Zakupy")
         RulesFactory.create(
@@ -37,7 +37,7 @@ class CategorizerRulesTest(TestCase):
 
         self.assertEqual(transaction.category, category)
 
-    def test_no_match_leaves_category_unchanged(self):
+    def test_no_match_leaves_category_unchanged(self) -> None:
         user = UserFactory.create()
         category = CategoryFactory.create(user=user, name="Zakupy")
         RulesFactory.create(keyword=["Biedronka", "Lidl"], user=user, category=category)
@@ -51,7 +51,7 @@ class CategorizerRulesTest(TestCase):
 
         self.assertEqual(transaction.category, None)
 
-    def test_only_users_own_rules_are_considered(self):
+    def test_only_users_own_rules_are_considered(self) -> None:
         owner = UserFactory.create()
         other = UserFactory.create()
         category = CategoryFactory.create(user=owner, name="hazard")
@@ -66,7 +66,7 @@ class CategorizerRulesTest(TestCase):
 
         self.assertEqual(transaction.category, None)
 
-    def test_stops_after_first_matching_rule(self):
+    def test_stops_after_first_matching_rule(self) -> None:
         user = UserFactory.create()
         category_hazard = CategoryFactory.create(user=user, name="hazard")
         category_shop = CategoryFactory.create(user=user, name="shop")

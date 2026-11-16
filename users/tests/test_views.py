@@ -6,7 +6,7 @@ from users.factories import UserFactory
 
 
 class TestRegisterView(TestCase):
-    def test_register_creates_user_logs_in_and_redirects(self):
+    def test_register_creates_user_logs_in_and_redirects(self) -> None:
         response = self.client.post(
             reverse("register"),
             {
@@ -22,7 +22,7 @@ class TestRegisterView(TestCase):
         self.assertTrue(User.objects.filter(username="newuser").exists())
         self.assertIn("_auth_user_id", self.client.session)
 
-    def test_register_invalid_data_does_not_create_user(self):
+    def test_register_invalid_data_does_not_create_user(self) -> None:
         response = self.client.post(
             reverse("register"),
             {
@@ -39,7 +39,7 @@ class TestRegisterView(TestCase):
 
 
 class TestLoginView(TestCase):
-    def test_login_valid_credentials_logs_in_and_redirects(self):
+    def test_login_valid_credentials_logs_in_and_redirects(self) -> None:
         user = UserFactory.create()
 
         response = self.client.post(
@@ -49,7 +49,7 @@ class TestLoginView(TestCase):
         self.assertRedirects(response, "/")
         self.assertIn("_auth_user_id", self.client.session)
 
-    def test_login_invalid_password_does_not_log_in(self):
+    def test_login_invalid_password_does_not_log_in(self) -> None:
         user = UserFactory.create()
 
         response = self.client.post(
@@ -59,7 +59,7 @@ class TestLoginView(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertNotIn("_auth_user_id", self.client.session)
 
-    def test_login_unknown_email_does_not_error(self):
+    def test_login_unknown_email_does_not_error(self) -> None:
         response = self.client.post(
             reverse("login"),
             {"email": "unknown@example.com", "password": "password123"},
@@ -68,7 +68,7 @@ class TestLoginView(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertNotIn("_auth_user_id", self.client.session)
 
-    def test_login_redirects_to_next_param(self):
+    def test_login_redirects_to_next_param(self) -> None:
         user = UserFactory.create()
 
         response = self.client.post(

@@ -6,7 +6,7 @@ from users.factories import UserFactory
 
 
 class TestCategoriesModel(TestCase):
-    def test_user_cascade_delete(self):
+    def test_user_cascade_delete(self) -> None:
         user = UserFactory.create()
         CategoryFactory.create(user=user)
 
@@ -14,27 +14,27 @@ class TestCategoriesModel(TestCase):
 
         self.assertEqual(Category.objects.count(), 0)
 
-    def test_str_returns_name(self):
+    def test_str_returns_name(self) -> None:
         category = CategoryFactory.create(name="food")
 
         self.assertEqual(str(category), "food")
 
-    def test_category_type_choices(self):
+    def test_category_type_choices(self) -> None:
         category1 = CategoryFactory.create(type="INCOME")
         category2 = CategoryFactory.create(type="EXPENSE")
 
         category1.full_clean()
         category2.full_clean()
 
-    def test_user_nullable(self):
+    def test_user_nullable(self) -> None:
         category = CategoryFactory.create(user=None)
         category.full_clean()
 
-    def test_keyword_default_empty_list(self):
+    def test_keyword_default_empty_list(self) -> None:
         category = CategoryFactory.create(keyword=[])
         self.assertEqual(category.keyword, [])
 
-    def test_keyword_stores_list_of_strings(self):
+    def test_keyword_stores_list_of_strings(self) -> None:
         category = CategoryFactory.create(keyword=["transfer", "payment"])
         category.refresh_from_db()
         self.assertEqual(category.keyword, ["transfer", "payment"])

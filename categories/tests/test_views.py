@@ -7,12 +7,12 @@ from users.factories import UserFactory
 
 
 class TestCategoryView(TestCase):
-    def test_create_category_requires_login(self):
+    def test_create_category_requires_login(self) -> None:
         response = self.client.get(reverse("category"))
         self.assertEqual(response.status_code, 302)
         self.assertIn("/login/", response.url)
 
-    def test_create_category_sets_current_user(self):
+    def test_create_category_sets_current_user(self) -> None:
         user = UserFactory.create()
 
         self.client.force_login(user)
@@ -21,7 +21,7 @@ class TestCategoryView(TestCase):
         category = Category.objects.get(name="food")
         self.assertEqual(category.user, user)
 
-    def test_create_category_context_only_current_user_categories(self):
+    def test_create_category_context_only_current_user_categories(self) -> None:
         user1 = UserFactory.create()
         UserFactory.create()
 
@@ -33,7 +33,7 @@ class TestCategoryView(TestCase):
             list(Category.objects.filter(user=user1)),
         )
 
-    def test_delete_category_requires_login(self):
+    def test_delete_category_requires_login(self) -> None:
         category = CategoryFactory.create()
 
         response = self.client.post(
@@ -42,7 +42,7 @@ class TestCategoryView(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertIn("/login/", response.url)
 
-    def test_delete_category_other_user_returns_404(self):
+    def test_delete_category_other_user_returns_404(self) -> None:
         user1 = UserFactory.create()
         user2 = UserFactory.create()
         category = CategoryFactory.create(user=user1)
@@ -55,7 +55,7 @@ class TestCategoryView(TestCase):
 
         self.assertEqual(response.status_code, 404)
 
-    def test_update_category_other_user_returns_404(self):
+    def test_update_category_other_user_returns_404(self) -> None:
         user1 = UserFactory.create()
         user2 = UserFactory.create()
 
@@ -68,7 +68,7 @@ class TestCategoryView(TestCase):
 
         self.assertEqual(response.status_code, 404)
 
-    def test_update_category_requires_login(self):
+    def test_update_category_requires_login(self) -> None:
         category = CategoryFactory.create()
 
         response = self.client.post(
@@ -78,7 +78,7 @@ class TestCategoryView(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertIn("/login/", response.url)
 
-    def test_delete_category_success_deletes_and_redirects(self):
+    def test_delete_category_success_deletes_and_redirects(self) -> None:
         user = UserFactory.create()
         category = CategoryFactory.create(user=user)
 
@@ -90,7 +90,7 @@ class TestCategoryView(TestCase):
         self.assertRedirects(response, reverse("category"))
         self.assertFalse(Category.objects.filter(pk=category.pk).exists())
 
-    def test_update_category_success_updates_and_redirects(self):
+    def test_update_category_success_updates_and_redirects(self) -> None:
         user = UserFactory.create()
         category = CategoryFactory.create(user=user, name="old name", type="EXPENSE")
 
@@ -105,7 +105,7 @@ class TestCategoryView(TestCase):
         self.assertEqual(category.name, "new name")
         self.assertEqual(category.type, "INCOME")
 
-    def test_create_category_invalid_data_does_not_create_category(self):
+    def test_create_category_invalid_data_does_not_create_category(self) -> None:
         user = UserFactory.create()
 
         self.client.force_login(user)

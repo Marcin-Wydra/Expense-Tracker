@@ -8,19 +8,19 @@ from transactions.models import Transaction
 
 
 class TransactionFactoryTests(TestCase):
-    def test_create_transaction_using_factory(self):
+    def test_create_transaction_using_factory(self) -> None:
         transaction = TransactionFactory.create()
 
         self.assertIsInstance(transaction, Transaction)
         self.assertEqual(Transaction.objects.count(), 1)
 
-    def test_create_transaction_batch_using_factory(self):
+    def test_create_transaction_batch_using_factory(self) -> None:
         transactions = TransactionFactory.create_batch(10)
 
         self.assertEqual(len(transactions), 10)
         self.assertEqual(Transaction.objects.count(), 10)
 
-    def test_transaction_has_user_category_account(self):
+    def test_transaction_has_user_category_account(self) -> None:
         transaction = TransactionFactory.create()
 
         self.assertIsInstance(transaction.user, User)

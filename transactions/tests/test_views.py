@@ -1,7 +1,7 @@
 import tempfile
 from datetime import date
 from decimal import Decimal
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
@@ -15,13 +15,13 @@ from users.factories import UserFactory
 
 
 class TestCreateTransactionView(TestCase):
-    def test_create_transaction_requires_login(self):
+    def test_create_transaction_requires_login(self) -> None:
         response = self.client.get(reverse("add_transaction"))
 
         self.assertEqual(response.status_code, 302)
         self.assertIn("/login/", response.url)
 
-    def test_create_transaction_expense_amount_stored_as_negative(self):
+    def test_create_transaction_expense_amount_stored_as_negative(self) -> None:
         user = UserFactory.create()
         category = CategoryFactory.create(user=user, type="EXPENSE")
         account = AccountFactory.create(user=user)
@@ -41,7 +41,7 @@ class TestCreateTransactionView(TestCase):
         transaction = Transaction.objects.get(description="groceries")
         self.assertEqual(transaction.amount, Decimal("-50"))
 
-    def test_create_transaction_income_amount_stays_positive(self):
+    def test_create_transaction_income_amount_stays_positive(self) -> None:
         user = UserFactory.create()
         category = CategoryFactory.create(user=user, type="INCOME")
         account = AccountFactory.create(user=user)
@@ -61,7 +61,9 @@ class TestCreateTransactionView(TestCase):
         transaction = Transaction.objects.get(description="salary")
         self.assertEqual(transaction.amount, Decimal("50"))
 
-    def test_create_transaction_category_and_account_limited_to_current_user(self):
+    def test_create_transaction_category_and_account_limited_to_current_user(
+        self,
+    ) -> None:
         user1 = UserFactory.create()
         user2 = UserFactory.create()
         other_category = CategoryFactory.create(user=user2)
@@ -79,13 +81,13 @@ class TestCreateTransactionView(TestCase):
 
 
 class TestTransactionListView(TestCase):
-    def test_transaction_list_requires_login(self):
+    def test_transaction_list_requires_login(self) -> None:
         response = self.client.get(reverse("transactions"))
 
         self.assertEqual(response.status_code, 302)
         self.assertIn("/login/", response.url)
 
-    def test_transaction_list_only_current_user_transactions(self):
+    def test_transaction_list_only_current_user_transactions(self) -> None:
         user1 = UserFactory.create()
         user2 = UserFactory.create()
         TransactionFactory.create(user=user1)
@@ -99,7 +101,7 @@ class TestTransactionListView(TestCase):
             list(Transaction.objects.filter(user=user1)),
         )
 
-    def test_transaction_list_filters_by_search_type_and_amount_range(self):
+    def test_transaction_list_filters_by_search_type_and_amount_range(self) -> None:
         user = UserFactory.create()
         expense_category = CategoryFactory.create(user=user, type="EXPENSE")
         income_category = CategoryFactory.create(user=user, type="INCOME")
@@ -138,7 +140,7 @@ class TestTransactionListView(TestCase):
 
 
 class TestImportTransactionsView(TestCase):
-    def test_import_transactions_get_renders_form(self):
+    def test_import_transactions_get_renders_form(self) -> None:
         user = UserFactory.create()
 
         self.client.force_login(user)
@@ -149,8 +151,8 @@ class TestImportTransactionsView(TestCase):
 
     @patch("transactions.views.import_csv_task")
     def test_import_transactions_post_valid_file_queues_task_and_redirects(
-        self, mock_task
-    ):
+        self, mock_task: MagicMock
+    ) -> None:
         user = UserFactory.create()
         account = AccountFactory.create(user=user)
         csv_file = SimpleUploadedFile(
@@ -173,7 +175,7 @@ class TestImportTransactionsView(TestCase):
         self.assertEqual(args[1], account.pk)
         self.assertEqual(args[2], user.pk)
 
-    def test_import_transactions_invalid_form_rerenders(self):
+    def test_import_transactions_invalid_form_rerenders(self) -> None:
         user = UserFactory.create()
 
         self.client.force_login(user)
