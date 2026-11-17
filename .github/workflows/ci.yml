@@ -8,6 +8,7 @@ on:
 
 env:
   PYTHON_VERSION: '3.13'
+  UV_VERSION: '0.11.21'
 
 jobs:
   lint:
@@ -17,29 +18,27 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
         with:
+          version: ${{ env.UV_VERSION }}
           python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
 
       - name: Install Dependencies
-        run: |
-          pip install -r requirements.txt
-          pip install bandit ruff mypy safety
-
-
+        run: uv sync --frozen
 
       - name: Run Ruff
-        run: ruff check .
+        run: uv run --frozen ruff check .
 
       - name: Run mypy
-        run: mypy .
+        run: uv run --frozen --with mypy mypy .
 
       - name: Run Bandit
-        run: bandit -r . -c pyproject.toml
+        run: uvx bandit -r . -c pyproject.toml
 
       - name: Check dependencies security
-        run: safety scan
+        run: uvx safety scan
         continue-on-error: true
 
   test:
@@ -80,15 +79,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
         with:
+          version: ${{ env.UV_VERSION }}
           python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
 
       - name: Install Dependencies
-        run: |
-          pip install -r requirements.txt
+        run: uv sync --frozen
 
       - name: Run tests
-        run: |
-          python manage.py test
+        run: uv run --frozen python manage.py test

@@ -30,4 +30,4 @@ ignore_missing_imports = true
 untyped_calls_exclude = ["factory"]
 
 [tool.bandit]
-exclude_dirs = ["tests",]
+exclude_dirs = ["tests", ".venv"]
