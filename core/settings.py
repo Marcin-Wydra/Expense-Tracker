@@ -45,7 +45,8 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django_extensions",
-    "debug_toolbarsilk",
+    "debug_toolbar",
+    "silk",
 ]
 INSTALLED_EXTENSIONS = [
     "transactions",
