@@ -173,3 +173,4 @@ INTERNAL_IPS = [
 #         "schedule": crontab(minute=0, hour=8, day_of_month=1),
 #     }
 # }
+CELERY_TASK_ALWAYS_EAGER = True
