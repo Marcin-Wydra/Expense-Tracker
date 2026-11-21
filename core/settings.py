@@ -13,7 +13,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 from pathlib import Path
 import os
 
-from celery.schedules import crontab
+# from celery.schedules import crontab
 
 from .env import env
 
@@ -163,13 +163,13 @@ INTERNAL_IPS = [
     "127.0.0.1",
 ]
 
-CELERY_BROKER_URL = env("REDIS_URL")
-CELERY_RESULT_BACKEND = env("REDIS_URL")
-CELERY_TIMEZONE = "Europe/Warsaw"
-
-CELERY_BEAT_SCHEDULE = {
-    "send-monthly-report": {
-        "task": "budgets.tasks.send_monthly_report_task",
-        "schedule": crontab(minute=0, hour=8, day_of_month=1),
-    }
-}
+# CELERY_BROKER_URL = env("REDIS_URL")
+# CELERY_RESULT_BACKEND = env("REDIS_URL")
+# CELERY_TIMEZONE = "Europe/Warsaw"
+#
+# CELERY_BEAT_SCHEDULE = {
+#     "send-monthly-report": {
+#         "task": "budgets.tasks.send_monthly_report_task",
+#         "schedule": crontab(minute=0, hour=8, day_of_month=1),
+#     }
+# }
