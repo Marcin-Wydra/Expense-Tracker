@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "django_extensions",
     "debug_toolbar",
     "silk",
+    "storages",
 ]
 INSTALLED_EXTENSIONS = [
     "transactions",
@@ -174,3 +175,25 @@ INTERNAL_IPS = [
 #     }
 # }
 CELERY_TASK_ALWAYS_EAGER = True
+
+# S3 Conf
+AWS_ACCESS_KEY_ID = env("AWS_ACCESS_KEY_ID", default=None)
+AWS_SECRET_ACCESS_KEY = env("AWS_SECRET_ACCESS_KEY", default=None)
+AWS_STORAGE_BUCKET_NAME = env("AWS_STORAGE_BUCKET_NAME", default=None)
+AWS_S3_REGION_NAME = env("AWS_S3_REGION_NAME", default="eu-north-1")
+
+AWS_S3_FILE_OVERWRITE = False
+AWS_DEFAULT_ACL = None
+AWS_S3_CUSTOM_DOMAIN = (
+    f"{AWS_STORAGE_BUCKET_NAME}.s3.{AWS_S3_REGION_NAME}. amazonaws.com"
+)
+
+if AWS_STORAGE_BUCKET_NAME:
+    STORAGES = {
+        "default": {
+            "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
+        },
+        "staticfiles": {
+            "BACKEND": "storages.backends.s3boto3.S3StaticStorage",
+        },
+    }
