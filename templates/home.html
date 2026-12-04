@@ -1,0 +1,236 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Expense Tracker - manage your accounts, transactions, budgets and savings goals in one place.">
+    <title>Expense Tracker — Take control of your money</title>
+
+    <link href="{% static 'vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700,800,900" rel="stylesheet">
+    <link href="{% static 'css/sb-admin-2.css' %}" rel="stylesheet">
+
+    <style>
+        .hero {
+            padding: 6rem 0 7rem;
+            color: #fff;
+        }
+        .hero h1 {
+            font-weight: 800;
+            font-size: 2.75rem;
+        }
+        .hero .lead {
+            opacity: .9;
+        }
+        .hero-img {
+            max-width: 100%;
+            max-height: 320px;
+        }
+        .feature-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.4rem;
+        }
+        .feature-card {
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+        .step-number {
+            width: 2.5rem;
+            height: 2.5rem;
+            line-height: 2.5rem;
+            border-radius: 50%;
+            font-weight: 800;
+        }
+        section {
+            padding: 5rem 0;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand font-weight-bold text-primary" href="{% url 'home' %}">
+            <i class="fas fa-wallet mr-2"></i>Expense Tracker
+        </a>
+        <ul class="navbar-nav ml-auto align-items-center">
+            <li class="nav-item d-none d-md-block">
+                <a class="nav-link" href="#features">Features</a>
+            </li>
+            <li class="nav-item d-none d-md-block">
+                <a class="nav-link" href="#how-it-works">How it works</a>
+            </li>
+            {% if user.is_authenticated %}
+                <li class="nav-item ml-2">
+                    <a class="btn btn-primary btn-sm" href="{% url 'index' %}">
+                        <i class="fas fa-tachometer-alt mr-1"></i>Dashboard
+                    </a>
+                </li>
+            {% else %}
+                <li class="nav-item ml-2">
+                    <a class="btn btn-outline-primary btn-sm" href="{% url 'login' %}">Log in</a>
+                </li>
+                <li class="nav-item ml-2">
+                    <a class="btn btn-primary btn-sm" href="{% url 'register' %}">Sign up</a>
+                </li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero bg-gradient-primary">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-center text-lg-left mb-5 mb-lg-0">
+                <h1 class="mb-3">Take control of your money</h1>
+                <p class="lead mb-4">
+                    Track your accounts, import bank statements, set budgets and save for your goals —
+                    all in one simple app.
+                </p>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'index' %}" class="btn btn-light btn-lg text-primary font-weight-bold px-4">
+                        Go to dashboard <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                {% else %}
+                    <a href="{% url 'register' %}" class="btn btn-light btn-lg text-primary font-weight-bold px-4 mr-2 mb-2">
+                        Get started for free
+                    </a>
+                    <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-4 mb-2">
+                        Log in
+                    </a>
+                {% endif %}
+            </div>
+            <div class="col-lg-6 text-center">
+                <img class="hero-img" src="{% static 'img/undraw_rocket.svg' %}" alt="Illustration">
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Features -->
+<section id="features" class="bg-gray-100">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="h3 font-weight-bold text-gray-900">Everything you need to manage your finances</h2>
+            <p class="text-gray-600">Simple tools that do the boring work for you.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card feature-card border-0 shadow h-100 p-4">
+                    <div class="feature-icon bg-primary text-white mb-3"><i class="fas fa-university"></i></div>
+                    <h5 class="font-weight-bold text-gray-900">Accounts</h5>
+                    <p class="text-gray-600 mb-0">Keep all your bank accounts, cards and cash in one place and always see your current balance.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card feature-card border-0 shadow h-100 p-4">
+                    <div class="feature-icon bg-success text-white mb-3"><i class="fas fa-exchange-alt"></i></div>
+                    <h5 class="font-weight-bold text-gray-900">Transactions</h5>
+                    <p class="text-gray-600 mb-0">Add income and expenses by hand or import a whole bank statement from a CSV file in seconds.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card feature-card border-0 shadow h-100 p-4">
+                    <div class="feature-icon bg-info text-white mb-3"><i class="fas fa-tags"></i></div>
+                    <h5 class="font-weight-bold text-gray-900">Categories &amp; rules</h5>
+                    <p class="text-gray-600 mb-0">Organise spending with categories and let rules sort your imported transactions automatically.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card feature-card border-0 shadow h-100 p-4">
+                    <div class="feature-icon bg-warning text-white mb-3"><i class="fas fa-chart-pie"></i></div>
+                    <h5 class="font-weight-bold text-gray-900">Budgets</h5>
+                    <p class="text-gray-600 mb-0">Set monthly limits for each category and see at a glance how much you have left to spend.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card feature-card border-0 shadow h-100 p-4">
+                    <div class="feature-icon bg-danger text-white mb-3"><i class="fas fa-bullseye"></i></div>
+                    <h5 class="font-weight-bold text-gray-900">Savings goals</h5>
+                    <p class="text-gray-600 mb-0">Plan for a holiday, a new car or an emergency fund and track every contribution towards it.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card feature-card border-0 shadow h-100 p-4">
+                    <div class="feature-icon bg-secondary text-white mb-3"><i class="fas fa-envelope-open-text"></i></div>
+                    <h5 class="font-weight-bold text-gray-900">Monthly summary</h5>
+                    <p class="text-gray-600 mb-0">Get an email at the end of every month with a clear summary of your income and expenses.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section id="how-it-works">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="h3 font-weight-bold text-gray-900">How it works</h2>
+            <p class="text-gray-600">Start in three easy steps.</p>
+        </div>
+
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="step-number bg-primary text-white mx-auto mb-3">1</div>
+                <h5 class="font-weight-bold text-gray-900">Create an account</h5>
+                <p class="text-gray-600">Sign up with your email — it takes less than a minute.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="step-number bg-primary text-white mx-auto mb-3">2</div>
+                <h5 class="font-weight-bold text-gray-900">Add your data</h5>
+                <p class="text-gray-600">Add your accounts and import transactions from your bank's CSV file.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="step-number bg-primary text-white mx-auto mb-3">3</div>
+                <h5 class="font-weight-bold text-gray-900">Watch your progress</h5>
+                <p class="text-gray-600">Check your dashboard, stay within budget and reach your goals faster.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to action -->
+{% if not user.is_authenticated %}
+<section class="bg-gradient-primary text-white text-center py-5">
+    <div class="container">
+        <h2 class="h3 font-weight-bold mb-3">Ready to take control of your money?</h2>
+        <a href="{% url 'register' %}" class="btn btn-light btn-lg text-primary font-weight-bold px-4">
+            Create a free account
+        </a>
+    </div>
+</section>
+{% endif %}
+
+<!-- Footer -->
+<footer class="sticky-footer bg-white border-top">
+    <div class="container my-auto">
+        <div class="copyright text-center my-auto">
+            <span>Copyright &copy; Expense Tracker {% now "Y" %}</span>
+        </div>
+    </div>
+</footer>
+
+<script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
+<script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+</body>
+</html>

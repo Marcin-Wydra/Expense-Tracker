@@ -1,6 +1,7 @@
 from django.urls import path
-from .views import IndexView
+from .views import IndexView, HomeView
 
 urlpatterns = [
-    path("", IndexView.as_view(), name="index"),
+    path("index/", IndexView.as_view(), name="index"),
+    path("", HomeView.as_view(), name="home"),
 ]

@@ -47,3 +47,7 @@ class IndexView(LoginRequiredMixin, TemplateView):
         context["goals"] = goals
 
         return context
+
+
+class HomeView(TemplateView):
+    template_name = "home.html"

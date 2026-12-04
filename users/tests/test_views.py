@@ -46,7 +46,7 @@ class TestLoginView(TestCase):
             reverse("login"), {"email": user.email, "password": "password123"}
         )
 
-        self.assertRedirects(response, "/")
+        self.assertRedirects(response, reverse("index"))
         self.assertIn("_auth_user_id", self.client.session)
 
     def test_login_invalid_password_does_not_log_in(self) -> None:
